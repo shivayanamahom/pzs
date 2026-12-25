@@ -200,6 +200,7 @@ class SectionHelper implements DatabaseAwareInterface
             'exhibits'     => (int) $db->setQuery($db->createQuery()->select('COUNT(*)')->from($db->quoteName('#__pzs_exhibits'))->where('state = 1'))->loadResult(),
             'cultures'     => (int) $db->setQuery($db->createQuery()->select('COUNT(*)')->from($db->quoteName('#__pzs_cultures'))->where('state = 1'))->loadResult(),
             'sites'        => (int) $db->setQuery($db->createQuery()->select('COUNT(*)')->from($db->quoteName('#__pzs_sites'))->where('state = 1'))->loadResult(),
+            'museums'      => (int) $db->setQuery($db->createQuery()->select('COUNT(*)')->from($db->quoteName('#__pzs_museums'))->where('state = 1'))->loadResult(),
             'publications' => (int) $db->setQuery($db->createQuery()->select('COUNT(*)')->from($db->quoteName('#__pzs_publications'))->where('state = 1'))->loadResult(),
         ];
 
@@ -227,7 +228,7 @@ class SectionHelper implements DatabaseAwareInterface
             ->from($db->quoteName('#__pzs_landings'))
             ->where('state = 1')
             ->order('ordering ASC, id ASC')
-            ->setLimit(6);
+            ->setLimit(12);
 
         $landings = $db->setQuery($lq)->loadObjectList() ?: [];
         TranslationHelper::applyToList('landing', $landings);

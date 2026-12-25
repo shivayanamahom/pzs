@@ -49,6 +49,7 @@ $bgUrl = $bgRel !== '' ? $root . $bgRel : '';
 $catalogUrl      = Route::_('index.php?option=com_pzs&view=exhibits');
 $mapUrl          = Route::_('index.php?option=com_pzs&view=map');
 $culturesUrl     = Route::_('index.php?option=com_pzs&view=cultures');
+$museumsUrl      = Route::_('index.php?option=com_pzs&view=museums');
 $publicationsUrl = Route::_('index.php?option=com_pzs&view=publications');
 $compareUrl      = Route::_('index.php?option=com_pzs&view=compare');
 $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
@@ -93,6 +94,10 @@ $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_Q
                     <a class="pzs-sec__stat text-decoration-none" href="<?php echo $e($mapUrl); ?>">
                         <span class="pzs-sec__stat-num pzs-display" data-pzs-count="<?php echo (int) ($stats['sites'] ?? 0); ?>"><?php echo (int) ($stats['sites'] ?? 0); ?></span>
                         <span class="pzs-sec__stat-lbl pzs-mono"><?php echo $e(Text::_('MOD_PZS_SECTION_STAT_SITES')); ?></span>
+                    </a>
+                    <a class="pzs-sec__stat text-decoration-none" href="<?php echo $e($museumsUrl); ?>">
+                        <span class="pzs-sec__stat-num pzs-display" data-pzs-count="<?php echo (int) ($stats['museums'] ?? 0); ?>"><?php echo (int) ($stats['museums'] ?? 0); ?></span>
+                        <span class="pzs-sec__stat-lbl pzs-mono"><?php echo $e(Text::_('MOD_PZS_SECTION_STAT_MUSEUMS')); ?></span>
                     </a>
                     <a class="pzs-sec__stat text-decoration-none" href="<?php echo $e($publicationsUrl); ?>">
                         <span class="pzs-sec__stat-num pzs-display" data-pzs-count="<?php echo (int) ($stats['publications'] ?? 0); ?>"><?php echo (int) ($stats['publications'] ?? 0); ?></span>
