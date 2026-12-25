@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Pzs\Component\Pzs\Administrator\Field">
+    <fieldset name="general" label="COM_PZS_TAB_GENERAL">
+        <field name="id" type="hidden" default="0" />
+        <field name="title" type="text" label="JGLOBAL_TITLE" required="true" />
+        <field name="alias" type="text" label="JFIELD_ALIAS_LABEL" />
+        <field name="site_type" type="list" label="COM_PZS_FIELD_SITE_TYPE" default="hoard">
+            <option value="hoard">COM_PZS_SITE_HOARD</option>
+            <option value="hillfort">COM_PZS_SITE_HILLFORT</option>
+            <option value="burial">COM_PZS_SITE_BURIAL</option>
+            <option value="sanctuary">COM_PZS_SITE_SANCTUARY</option>
+            <option value="bonebed">COM_PZS_SITE_BONEBED</option>
+            <option value="settlement">COM_PZS_SITE_SETTLEMENT</option>
+            <option value="stray">COM_PZS_SITE_STRAY</option>
+        </field>
+        <field name="region" type="text" label="COM_PZS_FIELD_REGION" default="Пермский край" />
+        <field name="district" type="text" label="COM_PZS_FIELD_DISTRICT" />
+        <field name="locality" type="text" label="COM_PZS_FIELD_LOCALITY" hint="с. Редикор / д. Пешково" />
+        <field name="river_basin" type="text" label="COM_PZS_FIELD_RIVER_BASIN" hint="р. Колва / Верхняя Кама" />
+        <field name="geo_precision" type="list" label="COM_PZS_FIELD_GEO_PRECISION" default="locality">
+            <option value="exact">COM_PZS_GEO_EXACT</option>
+            <option value="site">COM_PZS_GEO_SITE</option>
+            <option value="locality">COM_PZS_GEO_LOCALITY</option>
+            <option value="district">COM_PZS_GEO_DISTRICT</option>
+            <option value="region">COM_PZS_GEO_REGION</option>
+        </field>
+        <field name="geo_radius_m" type="number" label="COM_PZS_FIELD_GEO_RADIUS" default="15000" min="0" max="200000" step="500" />
+        <field name="lat" type="text" label="COM_PZS_FIELD_LAT" hint="60.402900" />
+        <field name="lng" type="text" label="COM_PZS_FIELD_LNG" hint="56.478700" />
+        <field name="map_picker" type="Coords" label="COM_PZS_FIELD_MAP_PICKER" lat_field="jform_lat" lng_field="jform_lng" radius_field="jform_geo_radius_m" precision_field="jform_geo_precision" />
+        <field name="description" type="editor" label="JGLOBAL_DESCRIPTION" filter="safehtml" />
+        <field name="state" type="list" label="JSTATUS" default="1">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="-2">JTRASHED</option>
+        </field>
+        <field name="language" type="contentlanguage" label="JFIELD_LANGUAGE_LABEL" default="*">
+            <option value="*">JALL</option>
+        </field>
+    </fieldset>
+</form>

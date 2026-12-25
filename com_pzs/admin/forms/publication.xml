@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Pzs\Component\Pzs\Administrator\Field">
+    <fieldset name="general" label="COM_PZS_TAB_GENERAL">
+        <field name="id" type="hidden" default="0" />
+        <field name="pub_type" type="list" label="COM_PZS_FIELD_PUB_TYPE" default="monograph">
+            <option value="monograph">COM_PZS_PUB_TYPE_MONOGRAPH</option>
+            <option value="catalog">COM_PZS_PUB_TYPE_CATALOG</option>
+            <option value="article">COM_PZS_PUB_TYPE_ARTICLE</option>
+            <option value="report">COM_PZS_PUB_TYPE_REPORT</option>
+        </field>
+        <field name="authors" type="text" label="COM_PZS_FIELD_AUTHORS" hint="Оборин В. А., Чагин Г. Н." class="input-xlarge" />
+        <field name="year" type="number" label="COM_PZS_FIELD_YEAR" min="1800" max="2030" />
+        <field name="title" type="text" label="JGLOBAL_TITLE" required="true" class="input-xlarge" />
+        <field name="alias" type="text" label="JFIELD_ALIAS_LABEL" hint="JFIELD_ALIAS_PLACEHOLDER" />
+        <field name="publisher" type="text" label="COM_PZS_FIELD_PUBLISHER" />
+        <field name="isbn" type="text" label="COM_PZS_FIELD_ISBN" hint="ISBN / ISSN / DOI" />
+        <field name="doi_url" type="url" label="COM_PZS_FIELD_DOI_URL" />
+        <field name="pdf_file" type="pdfupload" label="COM_PZS_FIELD_PDF_FILE" />
+        <field name="cover_image" type="media" label="COM_PZS_FIELD_PUB_COVER" />
+        <field name="annotation" type="editor" label="COM_PZS_FIELD_ANNOTATION" filter="safehtml" buttons="false" />
+        <field name="citation_gost" type="textarea" label="COM_PZS_FIELD_CITATION_GOST" rows="3" />
+        <field name="state" type="list" label="JSTATUS" default="1">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+    </fieldset>
+</form>

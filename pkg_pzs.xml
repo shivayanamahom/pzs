@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="package" method="upgrade">
+    <name>PKG_PZS</name>
+    <packagename>pzs</packagename>
+    <creationDate>2026-12</creationDate>
+    <author>PZS Archive</author>
+    <copyright>(C) 2026 Perm Animal Style Scientific Archive</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <version>1.0.1</version>
+    <description>PKG_PZS_XML_DESCRIPTION</description>
+    <scriptfile>script.php</scriptfile>
+    <changelogurl>https://raw.githubusercontent.com/shivayanamahom/pzs/main/changelog.xml</changelogurl>
+    <updateservers>
+        <server type="extension" priority="1" name="Perm Animal Style Archive">https://raw.githubusercontent.com/shivayanamahom/pzs/main/updates.xml</server>
+    </updateservers>
+    <files>
+        <file type="component" id="com_pzs">com_pzs.zip</file>
+        <file type="module" id="mod_pzs_section" client="site">mod_pzs_section.zip</file>
+        <file type="plugin" id="pzs" group="finder">plg_finder_pzs.zip</file>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/pkg_pzs.sys.ini</language>
+        <language tag="ru-RU">ru-RU/pkg_pzs.sys.ini</language>
+    </languages>
+</extension>

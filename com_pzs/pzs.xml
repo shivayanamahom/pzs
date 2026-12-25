@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_pzs</name>
+    <author>PZS Archive</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Perm Animal Style Scientific Archive</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.0.1</version>
+    <description>COM_PZS_XML_DESCRIPTION</description>
+    <namespace path="src">Pzs\Component\Pzs</namespace>
+
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.utf8.sql</file>
+        </sql>
+    </install>
+
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.mysql.utf8.sql</file>
+        </sql>
+    </uninstall>
+
+    <update>
+        <schemas>
+            <schemapath type="mysql">sql/updates/mysql</schemapath>
+        </schemas>
+    </update>
+
+    <files folder="site">
+        <folder>language</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+    </files>
+
+    <languages folder="site/language">
+        <language tag="ru-RU">ru-RU/ru-RU.com_pzs.ini</language>
+        <language tag="en-GB">en-GB/en-GB.com_pzs.ini</language>
+    </languages>
+
+    <media destination="com_pzs" folder="media">
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
+        <folder>js</folder>
+        <folder>vendor</folder>
+    </media>
+
+    <administration>
+        <menu img="class:archive">COM_PZS</menu>
+        <submenu>
+            <menu link="option=com_pzs&amp;view=exhibits" view="exhibits" alt="Pzs/Exhibits">COM_PZS_MENU_EXHIBITS</menu>
+            <menu link="option=com_pzs&amp;view=sites" view="sites" alt="Pzs/Sites">COM_PZS_MENU_SITES</menu>
+            <menu link="option=com_pzs&amp;view=cultures" view="cultures" alt="Pzs/Cultures">COM_PZS_MENU_CULTURES</menu>
+            <menu link="option=com_pzs&amp;view=museums" view="museums" alt="Pzs/Museums">COM_PZS_MENU_MUSEUMS</menu>
+            <menu link="option=com_pzs&amp;view=publications" view="publications" alt="Pzs/Publications">COM_PZS_MENU_PUBLICATIONS</menu>
+            <menu link="option=com_pzs&amp;view=landings" view="landings" alt="Pzs/Landings">COM_PZS_MENU_LANDINGS</menu>
+            <menu link="option=com_categories&amp;extension=com_pzs" view="categories" alt="Pzs/Categories">COM_PZS_MENU_CATEGORIES</menu>
+            <menu link="option=com_config&amp;view=component&amp;component=com_pzs" alt="Pzs/Settings">COM_PZS_MENU_SETTINGS</menu>
+        </submenu>
+
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <folder>forms</folder>
+            <folder>language</folder>
+            <folder>services</folder>
+            <folder>sql</folder>
+            <folder>src</folder>
+            <folder>tmpl</folder>
+        </files>
+
+        <languages folder="admin/language">
+            <language tag="ru-RU">ru-RU/ru-RU.com_pzs.ini</language>
+            <language tag="ru-RU">ru-RU/ru-RU.com_pzs.sys.ini</language>
+            <language tag="en-GB">en-GB/en-GB.com_pzs.ini</language>
+            <language tag="en-GB">en-GB/en-GB.com_pzs.sys.ini</language>
+        </languages>
+    </administration>
+</extension>

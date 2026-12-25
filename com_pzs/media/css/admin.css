@@ -1,0 +1,24 @@
+.pzs-dropzone {
+  padding: 1.5rem;
+  border: 2px dashed var(--bs-border-color, #6c757d);
+  border-radius: 0.5rem;
+  text-align: center;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pzs-dropzone.is-dragover {
+  border-color: var(--bs-primary, #c9a25d);
+  background-color: rgba(201, 162, 93, 0.08);
+}
+
+.pzs-gallery-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  background: #0d1719;
+  border-radius: 0.35rem;
+}
+
+.pzs-coords-map {
+  border: 1px solid var(--bs-border-color, #444);
+}

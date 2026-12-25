@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="display" label="COM_PZS_CONFIG_DISPLAY_LABEL">
+        <field name="catalog_cols_sm" type="list" label="COM_PZS_CONFIG_COLS_SM" default="2">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+        </field>
+        <field name="catalog_cols_lg" type="list" label="COM_PZS_CONFIG_COLS_LG" default="3">
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+        </field>
+        <field name="catalog_cols_xl" type="list" label="COM_PZS_CONFIG_COLS_XL" default="4">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="catalog_cols_xxl" type="list" label="COM_PZS_CONFIG_COLS_XXL" default="5">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+        </field>
+        <field name="card_media_height" type="number" label="COM_PZS_CONFIG_CARD_MEDIA_H" default="240" min="160" max="360" step="10" />
+        <field name="analogies_cols_xl" type="list" label="COM_PZS_CONFIG_ANALOGIES_COLS" default="4">
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+        </field>
+        <field name="catalog_show_compare" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_CONFIG_SHOW_COMPARE" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="catalog_show_map_btn" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_CONFIG_SHOW_MAP_BTN" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="catalog_show_landings" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_CONFIG_SHOW_LANDINGS" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="filter_show_counts" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_CONFIG_FILTER_COUNTS" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="filter_cascade" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_CONFIG_FILTER_CASCADE" description="COM_PZS_CONFIG_FILTER_CASCADE_DESC" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="pagination_mode" type="list" label="COM_PZS_CONFIG_PAGINATION_MODE" default="ajax">
+            <option value="ajax">COM_PZS_CONFIG_PAGINATION_AJAX</option>
+            <option value="loadmore">COM_PZS_CONFIG_PAGINATION_LOADMORE</option>
+            <option value="standard">COM_PZS_CONFIG_PAGINATION_STANDARD</option>
+        </field>
+    </fieldset>
+    <fieldset name="map" label="COM_PZS_CONFIG_MAP_LABEL">
+        <field name="yandex_api_key" type="text" label="COM_PZS_CONFIG_YANDEX_KEY" description="COM_PZS_CONFIG_YANDEX_KEY_DESC" default="" filter="string" />
+        <field name="map_center_lat" type="text" label="COM_PZS_CONFIG_MAP_LAT" default="59.65" filter="string" />
+        <field name="map_center_lng" type="text" label="COM_PZS_CONFIG_MAP_LNG" default="56.50" filter="string" />
+        <field name="map_zoom" type="number" label="COM_PZS_CONFIG_MAP_ZOOM" default="6" min="3" max="15" />
+    </fieldset>
+    <fieldset name="catalog" label="COM_PZS_CONFIG_CATALOG_LABEL">
+        <field name="items_per_page" type="number" label="COM_PZS_CONFIG_ITEMS_PER_PAGE" default="24" min="6" max="100" />
+        <field name="upload_max_mb" type="number" label="COM_PZS_CONFIG_UPLOAD_MAX_MB" default="15" min="1" max="50" />
+        <field name="upload_webp_quality" type="number" label="COM_PZS_CONFIG_WEBP_QUALITY" default="86" min="50" max="100" />
+    </fieldset>
+    <fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL">
+        <field name="rules" type="rules" label="JCONFIG_PERMISSIONS_LABEL" filter="rules" component="com_pzs" section="component" />
+    </fieldset>
+</config>

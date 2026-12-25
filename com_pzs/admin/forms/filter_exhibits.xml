@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Pzs\Component\Pzs\Administrator\Field">
+    <fields name="filter">
+        <field name="search" type="text" label="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+        <field name="state" type="status" label="JSTATUS" onchange="this.form.submit();">
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+        </field>
+        <field name="culture_id" type="Culture" label="COM_PZS_FIELD_CULTURE" onchange="this.form.submit();">
+            <option value="">COM_PZS_SELECT_CULTURE</option>
+        </field>
+        <field name="site_id" type="Site" label="COM_PZS_FIELD_SITE" onchange="this.form.submit();">
+            <option value="">COM_PZS_SELECT_SITE</option>
+        </field>
+        <field name="lizard_direction" type="list" label="COM_PZS_FIELD_LIZARD_DIR" onchange="this.form.submit();">
+            <option value="">COM_PZS_FIELD_LIZARD_DIR</option>
+            <option value="left">COM_PZS_LIZARD_LEFT</option>
+            <option value="right">COM_PZS_LIZARD_RIGHT</option>
+            <option value="opposed">COM_PZS_LIZARD_OPPOSED</option>
+            <option value="double">COM_PZS_LIZARD_DOUBLE</option>
+        </field>
+        <field name="completeness" type="list" label="COM_PZS_FILTER_COMPLETENESS" onchange="this.form.submit();">
+            <option value="">COM_PZS_FILTER_COMPLETENESS</option>
+            <option value="incomplete">COM_PZS_FILTER_COMPLETENESS_INCOMPLETE</option>
+            <option value="complete">COM_PZS_FILTER_COMPLETENESS_COMPLETE</option>
+            <option value="manual_todo">COM_PZS_FILTER_COMPLETENESS_MANUAL_TODO</option>
+            <option value="missing_site">COM_PZS_FILTER_COMPLETENESS_MISSING_SITE</option>
+            <option value="missing_dims">COM_PZS_FILTER_COMPLETENESS_MISSING_DIMS</option>
+            <option value="missing_weight">COM_PZS_FILTER_COMPLETENESS_MISSING_WEIGHT</option>
+            <option value="missing_goskatalog">COM_PZS_FILTER_COMPLETENESS_MISSING_GOSKATALOG</option>
+            <option value="missing_pubs">COM_PZS_FILTER_COMPLETENESS_MISSING_PUBS</option>
+            <option value="missing_museum">COM_PZS_FILTER_COMPLETENESS_MISSING_MUSEUM</option>
+            <option value="missing_en">COM_PZS_FILTER_COMPLETENESS_MISSING_EN</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field name="fullordering" type="list" label="JGLOBAL_SORT_BY" default="a.id DESC" onchange="this.form.submit();">
+            <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+            <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+            <option value="a.title ASC">JGLOBAL_TITLE_ASC</option>
+            <option value="a.date_from ASC">COM_PZS_FIELD_DATE_FROM</option>
+        </field>
+        <field name="limit" type="limitbox" label="JGLOBAL_LIST_LIMIT" default="25" onchange="this.form.submit();" />
+    </fields>
+</form>

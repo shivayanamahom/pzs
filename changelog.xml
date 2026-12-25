@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<changelogs>
+    <changelog>
+        <element>pkg_pzs</element>
+        <type>package</type>
+        <version>1.0.1</version>
+        <addition>
+            <item>Индикатор и фильтр полноты заполнения карточек экспонатов в админке com_pzs (памятник, культура, музей/инв. №, датировка, размеры, вес, Госкаталог, публикации, фото, описание, EN-перевод).</item>
+            <item>Ручной статус полноты, заметка «Что нужно добрать» и URL источника в параметрах карточки без изменения схемы таблиц.</item>
+            <item>Упаковка com_pzs, mod_pzs_section и plg_finder_pzs в обновляемый пакет pkg_pzs с поддержкой Joomla Update Server через GitHub Releases.</item>
+        </addition>
+        <fix>
+            <item>Исправлены имена языковых файлов в манифесте mod_pzs_section.xml и добавлены таблицы в uninstall.mysql.utf8.sql.</item>
+        </fix>
+    </changelog>
+</changelogs>

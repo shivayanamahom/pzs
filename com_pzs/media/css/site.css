@@ -1,0 +1,528 @@
+.pzs-panel {
+  border: 1px solid rgba(214, 228, 228, 0.15);
+  border-radius: 0.65rem;
+  background: rgba(13, 25, 28, 0.68);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(226, 193, 130, 0.09), 0 14px 36px rgba(0, 0, 0, 0.26);
+}
+
+.pzs-filter-panel {
+  position: relative;
+  z-index: 25;
+}
+
+.pzs-filter-input {
+  min-height: 38px;
+}
+
+.pzs-filter-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.28);
+  border: 1px solid rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.6);
+  color: #f6ead4;
+  font-family: var(--pzs-font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+}
+
+.pzs-catalog-results {
+  transition: opacity 0.2s ease;
+}
+
+.pzs-catalog-results.is-loading {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.pzs-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.42);
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.13);
+  color: #f3e4c3;
+  font-size: 0.75rem;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pzs-active-chip:hover {
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.24);
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.75);
+}
+
+.pzs-active-chip__group {
+  color: rgba(238, 242, 240, 0.58);
+}
+
+.pzs-active-chip__x {
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+.pzs-landing-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 228, 228, 0.14);
+  background: rgba(13, 25, 28, 0.62);
+  backdrop-filter: blur(10px);
+  color: rgba(238, 242, 240, 0.78);
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.pzs-landing-pill:hover {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.55);
+  color: #ffffff;
+}
+
+.pzs-landing-pill.is-active {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.72);
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.2);
+  color: #f6ead4;
+}
+
+.pzs-card {
+  border: 1px solid var(--pzs-border, rgba(214, 228, 228, 0.14));
+  border-radius: 0.65rem;
+  background: rgba(11, 20, 22, 0.78);
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pzs-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.45);
+}
+
+.pzs-card__media {
+  height: var(--pzs-card-media-h, 240px);
+  background:
+    radial-gradient(circle at 50% 45%, rgba(201, 162, 93, 0.11), rgba(24, 52, 56, 0.16) 46%, rgba(7, 14, 16, 0.84) 100%);
+}
+
+.pzs-card__media img {
+  max-height: calc(var(--pzs-card-media-h, 240px) - 30px);
+  max-width: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+}
+
+.pzs-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.72rem;
+  flex-shrink: 0;
+}
+
+.pzs-culture-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--pzs-muted, #98a9aa);
+}
+
+.pzs-culture-dot i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.pzs-exhibit__photo {
+  max-height: 520px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.65));
+}
+
+.pzs-map-shell {
+  border: 1px solid var(--pzs-border, rgba(214, 228, 228, 0.14));
+  border-radius: 0.65rem;
+  overflow: hidden;
+  min-height: 520px;
+}
+
+.pzs-gis-map {
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  background: #070d0e;
+}
+
+.pzs-map-drawer {
+  position: absolute;
+  top: 3.35rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 600;
+  width: min(360px, calc(100% - 2rem));
+  padding: 1rem;
+  overflow-y: auto;
+  border: 1px solid rgba(214, 228, 228, 0.2);
+  border-radius: 0.65rem;
+  background: rgba(9, 17, 19, 0.94);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.pzs-map-drawer .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.pzs-map-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.65rem;
+  border: 1px solid rgba(214, 228, 228, 0.12);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.03);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pzs-map-item:hover {
+  border-color: rgba(201, 162, 93, 0.55);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.pzs-map-item__main {
+  display: flex;
+  gap: 0.65rem;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+}
+
+.pzs-map-item__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.pzs-map-item img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  background: #070d0e;
+  border-radius: 0.3rem;
+  flex-shrink: 0;
+}
+
+/* Тёмная музейная подложка только для базового слоя Яндекс.Карты (метки остаются в натуральных цветах) */
+.pzs-gis-map [class*="ymaps-2-1-"][class*="-ground-pane"],
+.pzs-mini-map [class*="ymaps-2-1-"][class*="-ground-pane"] {
+  filter: invert(96%) hue-rotate(180deg) brightness(86%) contrast(92%) saturate(65%);
+}
+
+.pzs-ym-wrap {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.pzs-ym-pin {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: var(--pin-color, #c9a25d);
+  border: 2px solid #070d0e;
+  box-shadow: 0 0 14px var(--pin-color, #c9a25d);
+  color: #070d0e;
+  font-weight: 700;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.pzs-ym-pin:hover {
+  transform: scale(1.16);
+}
+
+.pzs-ym-pin--empty {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  background: rgba(11, 20, 22, 0.88);
+  border: 2px solid var(--pin-color, #c9a25d);
+  box-shadow: 0 0 10px rgba(201, 162, 93, 0.35);
+}
+
+.pzs-ym-label {
+  position: absolute;
+  top: 17px;
+  left: 0;
+  transform: translateX(-50%);
+  padding: 0.14rem 0.48rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 228, 228, 0.18);
+  background: rgba(7, 13, 14, 0.84);
+  color: rgba(238, 242, 240, 0.92);
+  font-family: var(--pzs-font-sans, sans-serif);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.2s ease;
+}
+
+.pzs-hide-pin-labels .pzs-ym-label {
+  opacity: 0;
+}
+
+.pzs-hide-pin-labels .pzs-ym-wrap:hover .pzs-ym-label {
+  opacity: 1;
+}
+
+.pzs-card-action--xs {
+  width: 28px;
+  height: 28px;
+}
+
+/* Строки иконографического указателя */
+.pzs-icono-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.pzs-icono-row.is-empty {
+  opacity: 0.42;
+}
+
+.pzs-icono-row__main {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(214, 228, 228, 0.12);
+  background: rgba(7, 13, 14, 0.55);
+  color: rgba(238, 242, 240, 0.88);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.pzs-icono-row__main:hover {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.55);
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.14);
+  color: #ffffff;
+}
+
+.pzs-icono-row__cnt {
+  color: var(--pzs-gold-light, #e2c182);
+}
+
+.pzs-icono-row__map {
+  width: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(214, 228, 228, 0.12);
+  background: rgba(7, 13, 14, 0.55);
+  color: rgba(152, 169, 170, 0.85);
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.pzs-icono-row__map:hover {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.55);
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.16);
+  color: #f6ead4;
+}
+
+/* Хронологическая шкала культур */
+.pzs-timeline-bar {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(214, 228, 228, 0.12);
+  overflow: hidden;
+}
+
+.pzs-timeline-bar__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.pzs-culture-card {
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.pzs-culture-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.45);
+}
+
+/* Библиография: миниатюра/переплёт издания */
+.pzs-book-thumb {
+  width: 96px;
+  min-height: 128px;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  display: block;
+}
+
+.pzs-book-thumb img {
+  width: 100%;
+  height: 128px;
+  object-fit: cover;
+  display: block;
+}
+
+.pzs-book-spine {
+  width: 100%;
+  min-height: 128px;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.28);
+  border-left: 4px solid rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.65);
+  background: linear-gradient(145deg, rgba(20, 36, 40, 0.9), rgba(8, 15, 17, 0.95));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+}
+
+.pzs-book-spine--lg {
+  min-height: 260px;
+  padding: 1.5rem 1rem;
+  border-left-width: 6px;
+}
+
+/* Группа кнопок действий на карточке (лупа + сравнение) и плавающая панель */
+.pzs-card__actions {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pzs-card-action {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 228, 228, 0.22);
+  background: rgba(7, 13, 14, 0.72);
+  backdrop-filter: blur(8px);
+  color: rgba(236, 241, 240, 0.82);
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.pzs-card-action:hover {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.7);
+  color: #f3e4c3;
+  transform: scale(1.06);
+}
+
+.pzs-card-action.is-active,
+.pzs-compare-toggle.is-active {
+  border-color: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.85);
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.22);
+  color: #f3e4c3;
+  box-shadow: 0 0 18px rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.35);
+}
+
+.pzs-compare-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 1.15rem;
+  transform: translateX(-50%);
+  z-index: 1040;
+  width: min(920px, calc(100vw - 1.5rem));
+  padding: 0.65rem 0.9rem;
+  border: 1px solid rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.32);
+  border-radius: 0.75rem;
+  background: rgba(8, 15, 17, 0.92);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.68), 0 0 28px rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.12);
+}
+
+.pzs-compare-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.5rem 0.22rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 228, 228, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.78rem;
+  color: #ecf1f0;
+}
+
+.pzs-compare-chip img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #070d0e;
+}
+
+.pzs-compare-chip button {
+  border: 0;
+  background: transparent;
+  color: rgba(236, 241, 240, 0.6);
+  padding: 0 0.15rem;
+  line-height: 1;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.pzs-compare-chip button:hover {
+  color: #fff;
+}
+
+.pzs-compare-table {
+  --bs-table-bg: transparent;
+  --bs-table-hover-bg: rgba(255, 255, 255, 0.03);
+  border-color: rgba(214, 228, 228, 0.12);
+}
+
+.pzs-compare-table tbody tr.is-diff > th {
+  color: #e6cb95 !important;
+}
+
+.pzs-compare-table tbody tr.is-diff > td {
+  background: rgba(var(--pzs-gold-rgb, 201, 162, 93), 0.06);
+}

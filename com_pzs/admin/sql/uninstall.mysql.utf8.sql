@@ -1,0 +1,9 @@
+DROP TABLE IF EXISTS `#__pzs_landings`;
+DROP TABLE IF EXISTS `#__pzs_culture_articles`;
+DROP TABLE IF EXISTS `#__pzs_translations`;
+DROP TABLE IF EXISTS `#__pzs_exhibit_publications`;
+DROP TABLE IF EXISTS `#__pzs_exhibits`;
+DROP TABLE IF EXISTS `#__pzs_publications`;
+DROP TABLE IF EXISTS `#__pzs_sites`;
+DROP TABLE IF EXISTS `#__pzs_museums`;
+DROP TABLE IF EXISTS `#__pzs_cultures`;

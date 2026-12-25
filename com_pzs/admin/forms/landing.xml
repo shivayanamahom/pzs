@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fieldset name="general">
+        <field name="id" type="hidden" default="0" />
+        <field name="title" type="text" label="JGLOBAL_TITLE" required="true" class="input-xlarge" />
+        <field name="alias" type="text" label="JFIELD_ALIAS_LABEL" hint="JFIELD_ALIAS_PLACEHOLDER" />
+        <field name="eyebrow" type="text" label="COM_PZS_FIELD_EYEBROW" />
+        <field name="image" type="media" label="COM_PZS_FIELD_LANDING_IMAGE" />
+        <field name="introtext" type="editor" label="COM_PZS_FIELD_INTROTEXT" filter="safehtml" buttons="false" />
+        <field name="fulltext" type="editor" label="COM_PZS_FIELD_FULLTEXT" filter="safehtml" buttons="false" />
+        <field name="show_in_catalog" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_FIELD_SHOW_IN_CATALOG" default="1">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="state" type="list" label="JSTATUS" default="1">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+        </field>
+        <field name="ordering" type="number" label="JFIELD_ORDERING_LABEL" default="0" />
+        <field name="language" type="contentlanguage" label="JFIELD_LANGUAGE_LABEL" default="*">
+            <option value="*">JALL</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="rules">
+        <field name="rule_culture" type="sql" label="COM_PZS_FIELD_CULTURE"
+               query="SELECT id AS value, title AS text FROM #__pzs_cultures WHERE state = 1 ORDER BY ordering ASC, date_from ASC"
+               key_field="value" value_field="text"
+               multiple="true" layout="joomla.form.field.list-fancy-select" />
+        <field name="rule_catid" type="category" extension="com_pzs" label="JCATEGORY"
+               multiple="true" layout="joomla.form.field.list-fancy-select" />
+        <field name="rule_motif" type="list" label="COM_PZS_FIELD_MOTIFS"
+               multiple="true" layout="joomla.form.field.list-fancy-select">
+            <option value="elkman">COM_PZS_MOTIF_ELKMAN</option>
+            <option value="goddess">COM_PZS_MOTIF_GODDESS</option>
+            <option value="birdman">COM_PZS_MOTIF_BIRDMAN</option>
+            <option value="human">COM_PZS_MOTIF_HUMAN</option>
+            <option value="face">COM_PZS_MOTIF_FACE</option>
+            <option value="family">COM_PZS_MOTIF_FAMILY</option>
+            <option value="elk">COM_PZS_MOTIF_ELK</option>
+            <option value="bear">COM_PZS_MOTIF_BEAR</option>
+            <option value="lizard">COM_PZS_MOTIF_LIZARD</option>
+            <option value="bird">COM_PZS_MOTIF_BIRD</option>
+            <option value="horse">COM_PZS_MOTIF_HORSE</option>
+            <option value="rider">COM_PZS_MOTIF_RIDER</option>
+            <option value="wolf">COM_PZS_MOTIF_WOLF</option>
+            <option value="beaver">COM_PZS_MOTIF_BEAVER</option>
+            <option value="boat">COM_PZS_MOTIF_BOAT</option>
+            <option value="animal_circle">COM_PZS_MOTIF_ANIMAL_CIRCLE</option>
+            <option value="solar">COM_PZS_MOTIF_SOLAR</option>
+        </field>
+        <field name="rule_lizard" type="list" label="COM_PZS_FIELD_LIZARD_DIR"
+               multiple="true" layout="joomla.form.field.list-fancy-select">
+            <option value="left">COM_PZS_LIZARD_LEFT</option>
+            <option value="right">COM_PZS_LIZARD_RIGHT</option>
+            <option value="opposed">COM_PZS_LIZARD_OPPOSED</option>
+            <option value="double">COM_PZS_LIZARD_DOUBLE</option>
+            <option value="two_headed">COM_PZS_LIZARD_TWO_HEADED</option>
+        </field>
+        <field name="rule_profile" type="list" label="COM_PZS_FIELD_PROFILE_DIR"
+               multiple="true" layout="joomla.form.field.list-fancy-select">
+            <option value="front">COM_PZS_PROFILE_FRONT</option>
+            <option value="left">COM_PZS_PROFILE_LEFT</option>
+            <option value="right">COM_PZS_PROFILE_RIGHT</option>
+            <option value="symmetric">COM_PZS_PROFILE_SYMMETRIC</option>
+        </field>
+        <field name="rule_border" type="list" label="COM_PZS_FIELD_BORDER"
+               multiple="true" layout="joomla.form.field.list-fancy-select">
+            <option value="rope">COM_PZS_BORDER_ROPE</option>
+            <option value="smooth">COM_PZS_BORDER_SMOOTH</option>
+            <option value="elk_arch">COM_PZS_BORDER_ELK_ARCH</option>
+        </field>
+        <field name="rule_site" type="sql" label="COM_PZS_FIELD_SITE"
+               query="SELECT id AS value, title AS text FROM #__pzs_sites WHERE state = 1 ORDER BY title ASC"
+               key_field="value" value_field="text"
+               multiple="true" layout="joomla.form.field.list-fancy-select" />
+        <field name="rule_museum" type="sql" label="COM_PZS_FIELD_MUSEUM"
+               query="SELECT id AS value, title AS text FROM #__pzs_museums WHERE state = 1 ORDER BY title ASC"
+               key_field="value" value_field="text"
+               multiple="true" layout="joomla.form.field.list-fancy-select" />
+        <field name="rule_storage" type="list" label="COM_PZS_FIELD_STORAGE_TYPE"
+               multiple="true" layout="joomla.form.field.list-fancy-select">
+            <option value="museum">COM_PZS_STORAGE_MUSEUM</option>
+            <option value="university">COM_PZS_STORAGE_UNIVERSITY</option>
+            <option value="private">COM_PZS_STORAGE_PRIVATE</option>
+            <option value="lost">COM_PZS_STORAGE_LOST</option>
+        </field>
+        <field name="rule_basin" type="sql" label="COM_PZS_FIELD_RIVER_BASIN"
+               query="SELECT DISTINCT river_basin AS value, river_basin AS text FROM #__pzs_sites WHERE state = 1 AND river_basin &lt;&gt; '' ORDER BY river_basin ASC"
+               key_field="value" value_field="text"
+               multiple="true" layout="joomla.form.field.list-fancy-select" />
+        <field name="rule_from" type="number" label="COM_PZS_FIELD_DATE_FROM" />
+        <field name="rule_to" type="number" label="COM_PZS_FIELD_DATE_TO" />
+        <field name="rule_chest_face" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_FIELD_CHEST_FACE" default="0">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="rule_wings" type="radio" layout="joomla.form.field.radio.switcher" label="COM_PZS_FIELD_WINGS" default="0">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="seo">
+        <field name="metatitle" type="text" label="COM_PZS_FIELD_METATITLE" class="input-xlarge" />
+        <field name="metadesc" type="textarea" label="JFIELD_META_DESCRIPTION_LABEL" rows="3" />
+        <field name="metakey" type="textarea" label="JFIELD_META_KEYWORDS_LABEL" rows="2" />
+    </fieldset>
+</form>

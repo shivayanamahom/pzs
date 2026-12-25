@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="Pzs\Component\Pzs\Administrator\Field">
+    <fieldset name="general" label="COM_PZS_TAB_GENERAL">
+        <field name="id" type="hidden" default="0" />
+        <field name="title" type="text" label="JGLOBAL_TITLE" required="true" />
+        <field name="alias" type="text" label="JFIELD_ALIAS_LABEL" hint="JFIELD_ALIAS_PLACEHOLDER" />
+        <field name="catalog_code" type="text" label="COM_PZS_FIELD_CATALOG_CODE" hint="PZS-0001" />
+        <field name="alt_names" type="text" label="COM_PZS_FIELD_ALT_NAMES" />
+        <field name="catid" type="category" extension="com_pzs" label="JCATEGORY" default="" addfieldprefix="Joomla\Component\Categories\Administrator\Field">
+            <option value="0">JOPTION_SELECT_CATEGORY</option>
+        </field>
+        <field name="culture_id" type="Culture" label="COM_PZS_FIELD_CULTURE" default="0">
+            <option value="0">COM_PZS_SELECT_CULTURE</option>
+        </field>
+        <field name="dating_label" type="text" label="COM_PZS_FIELD_DATING_LABEL" hint="VI–VIII вв. н.э." />
+        <field name="date_from" type="number" label="COM_PZS_FIELD_DATE_FROM" min="-1500" max="1700" hint="600" />
+        <field name="date_to" type="number" label="COM_PZS_FIELD_DATE_TO" min="-1500" max="1700" hint="800" />
+        <field name="introtext" type="editor" label="COM_PZS_FIELD_INTROTEXT" buttons="false" filter="safehtml" />
+        <field name="fulltext" type="editor" label="COM_PZS_FIELD_FULLTEXT" buttons="true" filter="safehtml" />
+    </fieldset>
+
+    <fieldset name="iconography" label="COM_PZS_TAB_ICONOGRAPHY">
+        <field name="world_tier" type="list" label="COM_PZS_FIELD_WORLD_TIER" default="">
+            <option value="">JNONE</option>
+            <option value="single">COM_PZS_TIER_SINGLE</option>
+            <option value="upper">COM_PZS_TIER_UPPER</option>
+            <option value="middle">COM_PZS_TIER_MIDDLE</option>
+            <option value="lower">COM_PZS_TIER_LOWER</option>
+            <option value="triple">COM_PZS_TIER_TRIPLE</option>
+        </field>
+        <field name="lizard_direction" type="list" label="COM_PZS_FIELD_LIZARD_DIR" default="">
+            <option value="">COM_PZS_LIZARD_NONE</option>
+            <option value="left">COM_PZS_LIZARD_LEFT</option>
+            <option value="right">COM_PZS_LIZARD_RIGHT</option>
+            <option value="opposed">COM_PZS_LIZARD_OPPOSED</option>
+            <option value="double">COM_PZS_LIZARD_DOUBLE</option>
+            <option value="two_headed">COM_PZS_LIZARD_TWO_HEADED</option>
+        </field>
+        <field name="profile_direction" type="list" label="COM_PZS_FIELD_PROFILE_DIR" default="">
+            <option value="">COM_PZS_PROFILE_NONE</option>
+            <option value="front">COM_PZS_PROFILE_FRONT</option>
+            <option value="left">COM_PZS_PROFILE_LEFT</option>
+            <option value="right">COM_PZS_PROFILE_RIGHT</option>
+            <option value="symmetric">COM_PZS_PROFILE_SYMMETRIC</option>
+        </field>
+        <field name="composition_type" type="list" label="COM_PZS_FIELD_COMPOSITION" default="">
+            <option value="">JNONE</option>
+            <option value="single">COM_PZS_COMP_SINGLE</option>
+            <option value="pair">COM_PZS_COMP_PAIR</option>
+            <option value="triad">COM_PZS_COMP_TRIAD</option>
+            <option value="multi">COM_PZS_COMP_MULTI</option>
+        </field>
+        <field name="border_type" type="list" label="COM_PZS_FIELD_BORDER" default="">
+            <option value="">COM_PZS_BORDER_NONE</option>
+            <option value="rope">COM_PZS_BORDER_ROPE</option>
+            <option value="smooth">COM_PZS_BORDER_SMOOTH</option>
+            <option value="elk_arch">COM_PZS_BORDER_ELK_ARCH</option>
+        </field>
+        <field name="elk_heads" type="number" label="COM_PZS_FIELD_ELK_HEADS" default="0" min="0" max="12" />
+        <field name="has_chest_face" type="radio" label="COM_PZS_FIELD_CHEST_FACE" default="0" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="has_wings" type="radio" label="COM_PZS_FIELD_WINGS" default="0" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="motifs" type="checkboxes" label="COM_PZS_FIELD_MOTIFS">
+            <option value="human">COM_PZS_MOTIF_HUMAN</option>
+            <option value="goddess">COM_PZS_MOTIF_GODDESS</option>
+            <option value="elkman">COM_PZS_MOTIF_ELKMAN</option>
+            <option value="birdman">COM_PZS_MOTIF_BIRDMAN</option>
+            <option value="face">COM_PZS_MOTIF_FACE</option>
+            <option value="family">COM_PZS_MOTIF_FAMILY</option>
+            <option value="elk">COM_PZS_MOTIF_ELK</option>
+            <option value="bear">COM_PZS_MOTIF_BEAR</option>
+            <option value="lizard">COM_PZS_MOTIF_LIZARD</option>
+            <option value="bird">COM_PZS_MOTIF_BIRD</option>
+            <option value="horse">COM_PZS_MOTIF_HORSE</option>
+            <option value="rider">COM_PZS_MOTIF_RIDER</option>
+            <option value="wolf">COM_PZS_MOTIF_WOLF</option>
+            <option value="beaver">COM_PZS_MOTIF_BEAVER</option>
+            <option value="boat">COM_PZS_MOTIF_BOAT</option>
+            <option value="animal_circle">COM_PZS_MOTIF_ANIMAL_CIRCLE</option>
+            <option value="solar">COM_PZS_MOTIF_SOLAR</option>
+            <option value="duck">COM_PZS_MOTIF_DUCK</option>
+            <option value="ram">COM_PZS_MOTIF_RAM</option>
+            <option value="dagger">COM_PZS_MOTIF_DAGGER</option>
+            <option value="comb">COM_PZS_MOTIF_COMB</option>
+            <option value="noise_pendant">COM_PZS_MOTIF_NOISE_PENDANT</option>
+            <option value="bracelet">COM_PZS_MOTIF_BRACELET</option>
+        </field>
+        <field name="extra_traits" type="subform" label="COM_PZS_FIELD_EXTRA_TRAITS" multiple="true" layout="joomla.form.field.subform.repeatable-table">
+            <form>
+                <field name="name" type="text" label="COM_PZS_FIELD_TRAIT_NAME" />
+                <field name="value" type="text" label="COM_PZS_FIELD_TRAIT_VALUE" />
+            </form>
+        </field>
+    </fieldset>
+
+    <fieldset name="geo" label="COM_PZS_TAB_GEO">
+        <field name="site_id" type="Site" label="COM_PZS_FIELD_SITE" default="0">
+            <option value="0">COM_PZS_SELECT_SITE</option>
+        </field>
+        <field name="find_year" type="number" label="COM_PZS_FIELD_FIND_YEAR" min="1700" max="2030" />
+        <field name="discoverer" type="text" label="COM_PZS_FIELD_DISCOVERER" />
+        <field name="geo_precision" type="list" label="COM_PZS_FIELD_GEO_PRECISION" default="">
+            <option value="">COM_PZS_INHERIT_SITE</option>
+            <option value="exact">COM_PZS_GEO_EXACT</option>
+            <option value="site">COM_PZS_GEO_SITE</option>
+            <option value="locality">COM_PZS_GEO_LOCALITY</option>
+            <option value="district">COM_PZS_GEO_DISTRICT</option>
+            <option value="region">COM_PZS_GEO_REGION</option>
+        </field>
+        <field name="lat" type="text" label="COM_PZS_FIELD_LAT" hint="60.402900" />
+        <field name="lng" type="text" label="COM_PZS_FIELD_LNG" hint="56.478700" />
+        <field name="map_picker" type="Coords" label="COM_PZS_FIELD_MAP_PICKER" lat_field="jform_lat" lng_field="jform_lng" precision_field="jform_geo_precision" />
+    </fieldset>
+
+    <fieldset name="tech" label="COM_PZS_TAB_TECH">
+        <field name="material" type="text" label="COM_PZS_FIELD_MATERIAL" default="Медный сплав" />
+        <field name="technique" type="text" label="COM_PZS_FIELD_TECHNIQUE" default="Плоское ажурное литьё" />
+        <field name="dim_h_mm" type="text" label="COM_PZS_FIELD_DIM_H" />
+        <field name="dim_w_mm" type="text" label="COM_PZS_FIELD_DIM_W" />
+        <field name="dim_d_mm" type="text" label="COM_PZS_FIELD_DIM_D" />
+        <field name="weight_g" type="text" label="COM_PZS_FIELD_WEIGHT" />
+        <field name="preservation" type="text" label="COM_PZS_FIELD_PRESERVATION" />
+        <field name="mount_type" type="text" label="COM_PZS_FIELD_MOUNT_TYPE" />
+        <field name="casting_features" type="checkboxes" label="COM_PZS_FIELD_CASTING_FEATURES">
+            <option value="sprue_remnant">COM_PZS_CAST_SPRUE</option>
+            <option value="fabric_imprint">COM_PZS_CAST_FABRIC</option>
+            <option value="engraving">COM_PZS_CAST_ENGRAVING</option>
+            <option value="soldered_loops">COM_PZS_CAST_LOOPS</option>
+            <option value="ancient_repair">COM_PZS_CAST_REPAIR</option>
+            <option value="tinning">COM_PZS_CAST_TINNING</option>
+            <option value="openwork_casting">COM_PZS_CAST_OPENWORK</option>
+            <option value="hollow_casting">COM_PZS_CAST_HOLLOW</option>
+            <option value="wax_model">COM_PZS_CAST_WAX</option>
+            <option value="relief_casting">COM_PZS_CAST_RELIEF</option>
+            <option value="bimetallic">COM_PZS_CAST_BIMETALLIC</option>
+        </field>
+        <field name="storage_type" type="list" label="COM_PZS_FIELD_STORAGE_TYPE" default="museum">
+            <option value="museum">COM_PZS_STORAGE_MUSEUM</option>
+            <option value="university">COM_PZS_STORAGE_UNIVERSITY</option>
+            <option value="private">COM_PZS_STORAGE_PRIVATE</option>
+            <option value="lost">COM_PZS_STORAGE_LOST</option>
+        </field>
+        <field name="museum_id" type="Museum" label="COM_PZS_FIELD_MUSEUM" default="0">
+            <option value="0">COM_PZS_SELECT_MUSEUM</option>
+        </field>
+        <field name="collection_name" type="text" label="COM_PZS_FIELD_COLLECTION_NAME" hint="Коллекция Теплоуховых" />
+        <field name="inventory_number" type="text" label="COM_PZS_FIELD_INVENTORY" />
+        <field name="goskatalog_id" type="text" label="COM_PZS_FIELD_GOSKATALOG_ID" />
+        <field name="goskatalog_url" type="url" label="COM_PZS_FIELD_GOSKATALOG_URL" />
+    </fieldset>
+
+    <fieldset name="media" label="COM_PZS_TAB_MEDIA">
+        <field name="main_image" type="media" label="COM_PZS_FIELD_MAIN_IMAGE" directory="pzs" types="images" />
+        <field name="gallery" type="Gallery" label="COM_PZS_FIELD_GALLERY" filter="raw" />
+        <field name="model_3d_url" type="url" label="COM_PZS_FIELD_MODEL_3D" />
+    </fieldset>
+
+    <fieldset name="bibliography" label="COM_PZS_TAB_BIBLIOGRAPHY">
+        <field name="publications" type="subform" label="COM_PZS_FIELD_PUBLICATIONS" multiple="true" layout="joomla.form.field.subform.repeatable-table">
+            <form addfieldprefix="Pzs\Component\Pzs\Administrator\Field">
+                <field name="publication_id" type="Publication" label="COM_PZS_FIELD_PUBLICATION">
+                    <option value="0">COM_PZS_SELECT_PUBLICATION</option>
+                </field>
+                <field name="pages_ref" type="text" label="COM_PZS_FIELD_PAGES_REF" hint="с. 84, табл. XII, рис. 3" />
+            </form>
+        </field>
+    </fieldset>
+
+    <fieldset name="publishing" label="COM_PZS_TAB_PUBLISHING">
+        <field name="state" type="list" label="JSTATUS" default="1" class="form-select-color-state">
+            <option value="1">JPUBLISHED</option>
+            <option value="0">JUNPUBLISHED</option>
+            <option value="2">JARCHIVED</option>
+            <option value="-2">JTRASHED</option>
+        </field>
+        <field name="featured" type="radio" label="JFEATURED" default="0" layout="joomla.form.field.radio.switcher">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field name="access" type="accesslevel" label="JFIELD_ACCESS_LABEL" default="1" />
+        <field name="language" type="contentlanguage" label="JFIELD_LANGUAGE_LABEL" default="*">
+            <option value="*">JALL</option>
+        </field>
+        <field name="ordering" type="number" label="JFIELD_ORDERING_LABEL" default="0" />
+        <field name="metadesc" type="textarea" label="JFIELD_META_DESCRIPTION_LABEL" rows="3" />
+        <field name="metakey" type="textarea" label="JFIELD_META_KEYWORDS_LABEL" rows="2" />
+    </fieldset>
+
+    <fields name="params">
+        <fieldset name="completeness" label="COM_PZS_TAB_COMPLETENESS">
+            <field name="completeness_mode" type="list" label="COM_PZS_FIELD_COMPLETENESS_MODE" default="">
+                <option value="">COM_PZS_COMPLETENESS_MODE_AUTO</option>
+                <option value="needs_data">COM_PZS_COMPLETENESS_MODE_NEEDS_DATA</option>
+                <option value="verified">COM_PZS_COMPLETENESS_MODE_VERIFIED</option>
+            </field>
+            <field name="completeness_note" type="textarea" label="COM_PZS_FIELD_COMPLETENESS_NOTE" rows="2" hint="COM_PZS_FIELD_COMPLETENESS_NOTE_HINT" />
+            <field name="source_url" type="url" label="COM_PZS_FIELD_SOURCE_URL" hint="https://museumperm.ru/exhibit/1188" />
+        </fieldset>
+    </fields>
+</form>
