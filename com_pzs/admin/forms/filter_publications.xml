@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="filter">
+        <field name="search" type="text" label="JSEARCH_FILTER" hint="JSEARCH_FILTER" />
+        <field name="state" type="status" label="JSTATUS" onchange="this.form.submit();">
+            <option value="">JOPTION_SELECT_PUBLISHED</option>
+        </field>
+        <field name="has_pdf" type="list" label="PDF / URL" onchange="this.form.submit();">
+            <option value="">— PDF / URL —</option>
+            <option value="pdf">Только с PDF</option>
+            <option value="url">Только со ссылкой URL</option>
+            <option value="none">Без PDF и URL</option>
+        </field>
+    </fields>
+    <fields name="list">
+        <field name="fullordering" type="list" label="JGLOBAL_SORT_BY" default="a.year DESC" onchange="this.form.submit();">
+            <option value="a.year DESC">Год (по убыванию)</option>
+            <option value="a.year ASC">Год (по возрастанию)</option>
+            <option value="a.authors ASC">Авторы (А–Я)</option>
+            <option value="a.title ASC">JGLOBAL_TITLE_ASC</option>
+            <option value="a.id DESC">JGRID_HEADING_ID_DESC</option>
+            <option value="a.id ASC">JGRID_HEADING_ID_ASC</option>
+        </field>
+        <field name="limit" type="limitbox" label="JGLOBAL_LIST_LIMIT" default="25" onchange="this.form.submit();" />
+    </fields>
+</form>
