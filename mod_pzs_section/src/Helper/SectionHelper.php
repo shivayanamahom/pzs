@@ -26,11 +26,12 @@ class SectionHelper implements DatabaseAwareInterface
 
     private function getResearchData(Registry $params): array
     {
-        $db      = $this->getDatabase();
-        $langTag = Factory::getApplication()->getLanguage()->getTag();
-        $nowUtc  = gmdate('Y-m-d H:i:s');
+        $db          = $this->getDatabase();
+        $langTag     = Factory::getApplication()->getLanguage()->getTag();
+        $articlesCat = str_starts_with(strtolower((string) $langTag), 'en') ? 22 : 18;
+        $nowUtc      = gmdate('Y-m-d H:i:s');
 
-        // 1. Последние статьи (com_content) на активном языке
+        // 1. Последние статьи (com_content) только из категории статей (без сервисных страниц «О проекте»)
         $aq = $db->createQuery()
             ->select([
                 'a.id', 'a.title', 'a.alias', 'a.catid', 'a.introtext', 'a.images', 'a.created', 'a.publish_up', 'a.language',
@@ -39,8 +40,11 @@ class SectionHelper implements DatabaseAwareInterface
             ->from($db->quoteName('#__content', 'a'))
             ->leftJoin($db->quoteName('#__categories', 'c') . ' ON c.id = a.catid')
             ->where('a.state = 1')
+            ->where('(a.catid = :articlesCat1 OR c.parent_id = :articlesCat2)')
             ->where('(a.publish_up IS NULL OR a.publish_up <= :now)')
             ->where('(a.language = :lang OR a.language = ' . $db->quote('*') . ')')
+            ->bind(':articlesCat1', $articlesCat, \Joomla\Database\ParameterType::INTEGER)
+            ->bind(':articlesCat2', $articlesCat, \Joomla\Database\ParameterType::INTEGER)
             ->bind(':now', $nowUtc)
             ->bind(':lang', $langTag)
             ->order('a.publish_up DESC, a.id DESC')
