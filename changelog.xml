@@ -3,6 +3,18 @@
     <changelog>
         <element>pkg_pzs</element>
         <type>package</type>
+        <version>1.0.3</version>
+        <addition>
+            <item>Интерактивная модальная Яндекс.Карта на странице «Музеи и коллекции» с точными координатами и адресами 16 музеев.</item>
+            <item>Пагинация в разделе «Библиография» (режимы loadmore / ajax / standard, поддержка ?show=N) и отдельные настройки в параметрах com_pzs.</item>
+        </addition>
+        <fix>
+            <item>Фильтр модуля mod_pzs_section на главной: выводятся только статьи и их подкатегории (без сервисных страниц «О проекте»).</item>
+        </fix>
+    </changelog>
+    <changelog>
+        <element>pkg_pzs</element>
+        <type>package</type>
         <version>1.0.2</version>
         <addition>
             <item>Страница «Музеи и коллекции» (view=museums) с поддержкой RU/EN переводов и примерами артефактов.</item>

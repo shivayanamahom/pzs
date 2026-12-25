@@ -6,7 +6,7 @@
     <author>PZS Archive</author>
     <copyright>(C) 2026 Perm Animal Style Scientific Archive</copyright>
     <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
-    <version>1.0.2</version>
+    <version>1.0.3</version>
     <description>PKG_PZS_XML_DESCRIPTION</description>
     <scriptfile>script.php</scriptfile>
     <changelogurl>https://raw.githubusercontent.com/shivayanamahom/pzs/main/changelog.xml</changelogurl>
