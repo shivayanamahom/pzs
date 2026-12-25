@@ -2,10 +2,16 @@
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
 use Pzs\Component\Pzs\Site\Helper\DictionaryHelper;
+
+$wa = Factory::getApplication()->getDocument()->getWebAssetManager();
+if ($wa->assetExists('preset', 'swiper-bundle')) {
+    $wa->usePreset('swiper-bundle');
+}
 
 $root = rtrim(Uri::root(), '/') . '/';
 $st   = $this->state;
@@ -268,19 +274,31 @@ foreach ($opts['basins'] as $b) {
     </div>
 
     <?php if (!empty($this->landings)) : ?>
-        <nav class="pzs-landings-bar d-flex flex-wrap gap-2 mb-3" aria-label="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_TYPOLOGY'), ENT_QUOTES, 'UTF-8'); ?>">
-            <a class="pzs-landing-pill<?php echo !$this->landing ? ' is-active' : ''; ?>" href="<?php echo htmlspecialchars($catalogHomeUrl, ENT_QUOTES, 'UTF-8'); ?>">
-                <?php echo Text::_('COM_PZS_SITE_ALL_EXHIBITS'); ?>
-            </a>
-            <?php foreach ($this->landings as $lp) :
-                $lpUrl    = Route::_('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias);
-                $isActive = $this->landing && (int) $this->landing->id === (int) $lp->id;
-                ?>
-                <a class="pzs-landing-pill<?php echo $isActive ? ' is-active' : ''; ?>" href="<?php echo htmlspecialchars($lpUrl, ENT_QUOTES, 'UTF-8'); ?>">
-                    <?php echo htmlspecialchars($lp->title, ENT_QUOTES, 'UTF-8'); ?>
-                </a>
-            <?php endforeach; ?>
-        </nav>
+        <div class="pzs-landings-slider mb-3">
+            <div class="swiper pzs-landings-swiper" id="pzsCatalogLandingsSwiper" data-pzs-pills-swiper>
+                <nav class="swiper-wrapper" aria-label="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_TYPOLOGY'), ENT_QUOTES, 'UTF-8'); ?>">
+                    <div class="swiper-slide">
+                        <a class="pzs-landing-pill<?php echo !$this->landing ? ' is-active' : ''; ?>" href="<?php echo htmlspecialchars($catalogHomeUrl, ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php echo Text::_('COM_PZS_SITE_ALL_EXHIBITS'); ?>
+                        </a>
+                    </div>
+                    <?php foreach ($this->landings as $lp) :
+                        $lpUrl    = Route::_('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias);
+                        $isActive = $this->landing && (int) $this->landing->id === (int) $lp->id;
+                        ?>
+                        <div class="swiper-slide">
+                            <a class="pzs-landing-pill<?php echo $isActive ? ' is-active' : ''; ?>" href="<?php echo htmlspecialchars($lpUrl, ENT_QUOTES, 'UTF-8'); ?>">
+                                <?php echo htmlspecialchars($lp->title, ENT_QUOTES, 'UTF-8'); ?>
+                            </a>
+                        </div>
+                    <?php endforeach; ?>
+                </nav>
+            </div>
+            <div class="pzs-pills-nav d-none d-sm-inline-flex">
+                <button type="button" class="pzs-swiper-btn" data-pzs-swiper-prev="pzsCatalogLandingsSwiper" aria-label="<?php echo htmlspecialchars(Text::_('JPREVIOUS'), ENT_QUOTES, 'UTF-8'); ?>">&lsaquo;</button>
+                <button type="button" class="pzs-swiper-btn" data-pzs-swiper-next="pzsCatalogLandingsSwiper" aria-label="<?php echo htmlspecialchars(Text::_('JNEXT'), ENT_QUOTES, 'UTF-8'); ?>">&rsaquo;</button>
+            </div>
+        </div>
     <?php endif; ?>
 
     <form id="pzsCatalogForm" method="get" action="<?php echo htmlspecialchars($formActionUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-panel pzs-filter-panel p-3 p-lg-4 mb-4" data-pzs-catalog-form data-pzs-cascade="<?php echo $cascade ? '1' : '0'; ?>" data-pzs-show-counts="<?php echo $showCounts ? '1' : '0'; ?>">

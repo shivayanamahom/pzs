@@ -109,24 +109,36 @@ $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_Q
 
         <!-- Полоса тематических подборок + управление слайдером -->
         <?php if (($showPills && !empty($landings)) || !empty($items)) : ?>
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4" data-pzs-reveal style="--pzs-stagger: 1;">
+            <div class="d-flex align-items-center justify-content-between gap-3 mb-4" data-pzs-reveal style="--pzs-stagger: 1;">
                 <?php if ($showPills && !empty($landings)) : ?>
-                    <nav class="pzs-landings-bar d-flex flex-wrap gap-2" aria-label="<?php echo $e(Text::_('MOD_PZS_SECTION_ALL_COLLECTIONS')); ?>">
-                        <a class="pzs-landing-pill is-active" href="<?php echo $e($catalogUrl); ?>">
-                            <?php echo $e(Text::_('MOD_PZS_SECTION_ALL_COLLECTIONS')); ?>
-                        </a>
-                        <?php foreach ($landings as $lp) :
-                            $lpUrl = Route::_('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias);
-                            ?>
-                            <a class="pzs-landing-pill" href="<?php echo $e($lpUrl); ?>">
-                                <?php echo $e($lp->title); ?>
-                            </a>
-                        <?php endforeach; ?>
-                    </nav>
+                    <div class="pzs-landings-slider flex-grow-1 min-w-0">
+                        <div class="swiper pzs-landings-swiper" id="pzsArchiveLandingsSwiper" data-pzs-pills-swiper>
+                            <nav class="swiper-wrapper" aria-label="<?php echo $e(Text::_('MOD_PZS_SECTION_ALL_COLLECTIONS')); ?>">
+                                <div class="swiper-slide">
+                                    <a class="pzs-landing-pill is-active" href="<?php echo $e($catalogUrl); ?>">
+                                        <?php echo $e(Text::_('MOD_PZS_SECTION_ALL_COLLECTIONS')); ?>
+                                    </a>
+                                </div>
+                                <?php foreach ($landings as $lp) :
+                                    $lpUrl = Route::_('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias);
+                                    ?>
+                                    <div class="swiper-slide">
+                                        <a class="pzs-landing-pill" href="<?php echo $e($lpUrl); ?>">
+                                            <?php echo $e($lp->title); ?>
+                                        </a>
+                                    </div>
+                                <?php endforeach; ?>
+                            </nav>
+                        </div>
+                        <div class="pzs-pills-nav d-none d-sm-inline-flex">
+                            <button type="button" class="pzs-swiper-btn" data-pzs-swiper-prev="pzsArchiveLandingsSwiper" aria-label="<?php echo $e(Text::_('JPREVIOUS')); ?>">&lsaquo;</button>
+                            <button type="button" class="pzs-swiper-btn" data-pzs-swiper-next="pzsArchiveLandingsSwiper" aria-label="<?php echo $e(Text::_('JNEXT')); ?>">&rsaquo;</button>
+                        </div>
+                    </div>
                 <?php endif; ?>
 
                 <?php if (!empty($items)) : ?>
-                    <div class="pzs-swiper-controls d-none d-sm-flex align-items-center gap-2 ms-auto">
+                    <div class="pzs-swiper-controls d-none d-md-flex align-items-center gap-2 ms-auto flex-shrink-0">
                         <button type="button" class="pzs-swiper-btn" data-pzs-swiper-prev="pzsArchiveSwiper" aria-label="<?php echo $e(Text::_('JPREVIOUS')); ?>">&larr;</button>
                         <button type="button" class="pzs-swiper-btn" data-pzs-swiper-next="pzsArchiveSwiper" aria-label="<?php echo $e(Text::_('JNEXT')); ?>">&rarr;</button>
                     </div>
