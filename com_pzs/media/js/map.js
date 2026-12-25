@@ -92,7 +92,7 @@ const initYandexGisMap = () => {
       drawerList.innerHTML = props.exhibits.map((ex) => {
         const caption = [ex.code, ex.title].filter(Boolean).join(' — ');
         const zoomBtn = ex.image ? `
-          <a href="${escHtml(ex.image)}" class="pzs-card-action pzs-card-action--xs" data-fancybox="pzs-map-drawer" data-caption="${escHtml(caption)}" title="${escHtml(labelZoom)}" aria-label="${escHtml(labelZoom)}">
+          <a href="${escHtml(ex.image)}" class="pzs-card-action pzs-card-action--xs" data-fancybox data-caption="${escHtml(caption)}" title="${escHtml(labelZoom)}" aria-label="${escHtml(labelZoom)}">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/>
             </svg>

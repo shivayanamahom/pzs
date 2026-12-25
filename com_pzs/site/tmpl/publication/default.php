@@ -5,6 +5,7 @@
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Pzs\Component\Pzs\Site\Helper\DictionaryHelper;
 
 $pub         = $this->item;
 $root        = rtrim(Uri::root(), '/') . '/';
@@ -121,15 +122,17 @@ $gost    = trim((string) ($pub->citation_gost ?: trim($pub->authors . ' ' . $pub
 
             <div class="<?php echo $gridClass; ?>">
                 <?php foreach ($pub->exhibits as $ex) :
-                    $exUrl = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $ex->id . ':' . $ex->alias);
-                    $exImg = $ex->main_image ? $root . ltrim((string) strtok((string) $ex->main_image, '#'), '/') : '';
+                    $exUrl  = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $ex->id . ':' . $ex->alias);
+                    $teaser = DictionaryHelper::getTeaserImage($ex);
+                    $exImg  = $teaser['path'] !== '' ? $root . $teaser['path'] : '';
+                    $isOrig = $teaser['isOriginal'];
                     ?>
                     <div class="col">
                         <article class="card h-100 pzs-card">
                             <?php if ($exImg || $showCompare) : ?>
                                 <div class="pzs-card__actions">
                                     <?php if ($exImg) : ?>
-                                        <a href="<?php echo htmlspecialchars($exImg, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card-action" data-fancybox="pzs-pub-ex" data-caption="<?php echo htmlspecialchars(trim(($ex->catalog_code ? $ex->catalog_code . ' — ' : '') . $ex->title), ENT_QUOTES, 'UTF-8'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>">
+                                        <a href="<?php echo htmlspecialchars($exImg, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card-action" data-fancybox data-caption="<?php echo htmlspecialchars(trim(($ex->catalog_code ? $ex->catalog_code . ' — ' : '') . $ex->title), ENT_QUOTES, 'UTF-8'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>">
                                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6M8 11h6"/>
                                             </svg>
@@ -145,7 +148,7 @@ $gost    = trim((string) ($pub->citation_gost ?: trim($pub->authors . ' ' . $pub
                                 </div>
                             <?php endif; ?>
 
-                            <a href="<?php echo htmlspecialchars($exUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media text-decoration-none d-flex align-items-center justify-content-center p-3">
+                            <a href="<?php echo htmlspecialchars($exUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media<?php echo $isOrig ? ' pzs-card__media--orig' : ''; ?> text-decoration-none d-flex align-items-center justify-content-center p-3">
                                 <?php if ($exImg) : ?>
                                     <img src="<?php echo htmlspecialchars($exImg, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($ex->title, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
                                 <?php else : ?>

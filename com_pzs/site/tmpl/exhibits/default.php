@@ -403,8 +403,10 @@ foreach ($opts['basins'] as $b) {
         <?php else : ?>
             <div class="<?php echo $gridClass; ?>" data-pzs-catalog-grid>
                 <?php foreach ($this->items as $item) :
-                    $url = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $item->id . ':' . $item->alias);
-                    $img = $item->main_image ? $root . ltrim((string) strtok((string) $item->main_image, '#'), '/') : '';
+                    $url      = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $item->id . ':' . $item->alias);
+                    $teaser   = DictionaryHelper::getTeaserImage($item);
+                    $img      = $teaser['path'] !== '' ? $root . $teaser['path'] : '';
+                    $isOrig   = $teaser['isOriginal'];
                     ?>
                     <div class="col">
                         <article class="card h-100 pzs-card">
@@ -416,7 +418,7 @@ foreach ($opts['basins'] as $b) {
                                         <a
                                             href="<?php echo htmlspecialchars($img, ENT_QUOTES, 'UTF-8'); ?>"
                                             class="pzs-card-action"
-                                            data-fancybox="pzs-catalog"
+                                            data-fancybox
                                             data-caption="<?php echo htmlspecialchars($caption, ENT_QUOTES, 'UTF-8'); ?>"
                                             title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>"
                                             aria-label="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>"
@@ -452,7 +454,7 @@ foreach ($opts['basins'] as $b) {
                                     <?php endif; ?>
                                 </div>
                             <?php endif; ?>
-                            <a href="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media text-decoration-none d-flex align-items-center justify-content-center p-3">
+                            <a href="<?php echo htmlspecialchars($url, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media<?php echo $isOrig ? ' pzs-card__media--orig' : ''; ?> text-decoration-none d-flex align-items-center justify-content-center p-3">
                                 <?php if ($img) : ?>
                                     <img src="<?php echo htmlspecialchars($img, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" decoding="async">
                                 <?php else : ?>

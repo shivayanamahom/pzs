@@ -5,6 +5,7 @@
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
+use Pzs\Component\Pzs\Site\Helper\DictionaryHelper;
 
 $app = Factory::getApplication();
 $app->getLanguage()->load('com_pzs', JPATH_SITE . '/components/com_pzs');
@@ -25,24 +26,16 @@ $lead    = trim((string) $params->get('note_override', '')) ?: Text::_('MOD_PZS_
 $iconoUrl = Route::_('index.php?option=com_pzs&view=exhibits&layout=iconography');
 $e        = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 
-$motifLabels = [
-    'bird'          => Text::_('COM_PZS_MOTIF_BIRD'),
-    'birdman'       => Text::_('COM_PZS_MOTIF_BIRDMAN'),
-    'solar'         => Text::_('COM_PZS_MOTIF_SOLAR'),
-    'elk'           => Text::_('COM_PZS_MOTIF_ELK'),
-    'human'         => Text::_('COM_PZS_MOTIF_HUMAN'),
-    'goddess'       => Text::_('COM_PZS_MOTIF_GODDESS'),
-    'elkman'        => Text::_('COM_PZS_MOTIF_ELKMAN'),
-    'bear'          => Text::_('COM_PZS_MOTIF_BEAR'),
-    'rider'         => Text::_('COM_PZS_MOTIF_RIDER'),
-    'horse'         => Text::_('COM_PZS_MOTIF_HORSE'),
-    'wolf'          => Text::_('COM_PZS_MOTIF_WOLF'),
-    'beaver'        => Text::_('COM_PZS_MOTIF_BEAVER'),
-    'lizard'        => Text::_('COM_PZS_MOTIF_LIZARD'),
-    'boat'          => Text::_('COM_PZS_MOTIF_BOAT'),
-    'face'          => Text::_('COM_PZS_MOTIF_FACE'),
-    'animal_circle' => Text::_('COM_PZS_MOTIF_ANIMAL_CIRCLE'),
-];
+$motifLabels = DictionaryHelper::getMotifLabels();
+$tierMap     = DictionaryHelper::getMotifTierMap();
+$knownKeys   = array_merge($tierMap['upper'] ?? [], $tierMap['middle'] ?? [], $tierMap['lower'] ?? [], $tierMap['ritual'] ?? []);
+$extraMiddle = [];
+foreach (array_keys($motifCounts) as $dbKey) {
+    $dbKey = (string) $dbKey;
+    if ($dbKey !== '' && !in_array($dbKey, $knownKeys, true)) {
+        $extraMiddle[] = $dbKey;
+    }
+}
 
 $tiers = [
     [
@@ -52,7 +45,7 @@ $tiers = [
         'title'  => Text::_('COM_PZS_SITE_ICONO_TIER_UPPER'),
         'desc'   => Text::_('COM_PZS_SITE_ICONO_TIER_UPPER_DESC'),
         'accent' => '#e2c182',
-        'motifs' => ['bird', 'birdman', 'solar', 'elk'],
+        'motifs' => $tierMap['upper'] ?? [],
     ],
     [
         'key'    => 'middle',
@@ -61,7 +54,7 @@ $tiers = [
         'title'  => Text::_('COM_PZS_SITE_ICONO_TIER_MIDDLE'),
         'desc'   => Text::_('COM_PZS_SITE_ICONO_TIER_MIDDLE_DESC'),
         'accent' => '#73c7a7',
-        'motifs' => ['human', 'goddess', 'elkman', 'bear', 'rider', 'horse', 'beaver', 'wolf'],
+        'motifs' => array_merge($tierMap['middle'] ?? [], $extraMiddle),
     ],
     [
         'key'    => 'lower',
@@ -70,7 +63,7 @@ $tiers = [
         'title'  => Text::_('COM_PZS_SITE_ICONO_TIER_LOWER'),
         'desc'   => Text::_('COM_PZS_SITE_ICONO_TIER_LOWER_DESC'),
         'accent' => '#66b9cc',
-        'motifs' => ['lizard', 'boat', 'face', 'animal_circle'],
+        'motifs' => $tierMap['lower'] ?? [],
     ],
 ];
 ?>

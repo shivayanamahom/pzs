@@ -12,6 +12,90 @@ use Joomla\CMS\Language\Text;
 final class DictionaryHelper
 {
     /**
+     * Временный переключатель вывода оригинальных студийных фотографий в тизерах вместо cutout-вырезок.
+     */
+    public const USE_ORIGINAL_TEASERS = false;
+
+    /**
+     * Возвращает путь и признак оригинального фото для тизера экспоната.
+     *
+     * @return array{path: string, isOriginal: bool}
+     */
+    public static function getTeaserImage(object $item): array
+    {
+        $mainRaw = !empty($item->main_image)
+            ? ltrim((string) strtok((string) $item->main_image, '#'), '/')
+            : '';
+
+        if (!self::USE_ORIGINAL_TEASERS) {
+            return ['path' => self::withVersion($mainRaw), 'isOriginal' => false];
+        }
+
+        // 1. Явно указанный слайд original в gallery
+        if (!empty($item->gallery)) {
+            $gal = \is_string($item->gallery) ? json_decode($item->gallery, true) : (array) $item->gallery;
+            if (\is_array($gal)) {
+                foreach ($gal as $slide) {
+                    $type = is_array($slide) ? (string) ($slide['type'] ?? '') : (string) ($slide->type ?? '');
+                    $src  = is_array($slide) ? (string) ($slide['src'] ?? '') : (string) ($slide->src ?? '');
+                    if ($type === 'original' && $src !== '') {
+                        $clean = ltrim((string) strtok($src, '#'), '/');
+                        if ($clean !== '' && is_file(JPATH_ROOT . '/' . $clean)) {
+                            return ['path' => $clean, 'isOriginal' => true];
+                        }
+                    }
+                }
+            }
+        }
+
+        // 2. Автоматический подбор парного *_orig.webp рядом с main_image
+        if ($mainRaw !== '') {
+            if (str_contains($mainRaw, '_orig.')) {
+                return ['path' => $mainRaw, 'isOriginal' => true];
+            }
+            $origGuess = preg_replace('/\.webp$/i', '_orig.webp', $mainRaw);
+            if ($origGuess && $origGuess !== $mainRaw && is_file(JPATH_ROOT . '/' . $origGuess)) {
+                return ['path' => $origGuess, 'isOriginal' => true];
+            }
+        }
+
+        return ['path' => self::withVersion($mainRaw), 'isOriginal' => false];
+    }
+
+    /**
+     * Добавляет версию по времени изменения файла (?v=mtime), чтобы браузер сразу подхватывал обновлённые WebP.
+     */
+    private static function withVersion(string $relPath): string
+    {
+        if ($relPath === '' || str_contains($relPath, '?')) {
+            return $relPath;
+        }
+        $abs = JPATH_ROOT . '/' . ltrim($relPath, '/');
+        if (is_file($abs)) {
+            return $relPath . '?v=' . (int) filemtime($abs);
+        }
+
+        return $relPath;
+    }
+
+    /**
+     * Подбирает оригинальную версию произвольного пути превью, если она существует на диске.
+     *
+     * @return array{path: string, isOriginal: bool}
+     */
+    public static function resolveTeaserPath(string $rawPath): array
+    {
+        $clean = ltrim((string) strtok($rawPath, '#'), '/');
+        if ($clean === '' || !self::USE_ORIGINAL_TEASERS) {
+            return ['path' => $clean, 'isOriginal' => false];
+        }
+        $fake         = new \stdClass();
+        $fake->main_image = $clean;
+
+        return self::getTeaserImage($fake);
+    }
+
+    /**
      * Словарь иконографических мотивов и сюжетов.
      *
      * @param  bool  $includeAliases  Включать ли устаревшие ключи-синонимы для совместимости при выводе.
@@ -94,6 +178,24 @@ final class DictionaryHelper
             'locality' => Text::_('COM_PZS_GEO_LOCALITY'),
             'district' => Text::_('COM_PZS_GEO_DISTRICT'),
             'region'   => Text::_('COM_PZS_GEO_REGION'),
+        ];
+    }
+
+    /**
+     * Распределение иконографических мотивов по трём ярусам мироздания и группе ритуальных форм.
+     *
+     * @return array<string, string[]>
+     */
+    public static function getMotifTierMap(): array
+    {
+        return [
+            'upper'  => ['bird', 'birdman', 'elk', 'horse', 'solar'],
+            'middle' => [
+                'goddess', 'elkman', 'human', 'face', 'family',
+                'bear', 'rider', 'wolf', 'ram', 'animal_circle',
+            ],
+            'lower'  => ['lizard', 'duck', 'beaver', 'boat'],
+            'ritual' => ['noise_pendant', 'bracelet', 'comb', 'dagger'],
         ];
     }
 }

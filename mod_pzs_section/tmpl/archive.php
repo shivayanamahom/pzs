@@ -134,8 +134,12 @@ $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_Q
             <div class="swiper pzs-swiper" id="pzsArchiveSwiper" data-pzs-swiper>
                 <div class="swiper-wrapper">
                     <?php foreach ($items as $idx => $item) :
-                        $url = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $item->id . ':' . $item->alias);
-                        $img = !empty($item->main_image) ? $root . ltrim((string) strtok((string) $item->main_image, '#'), '/') : '';
+                        $url    = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $item->id . ':' . $item->alias);
+                        $teaser = class_exists(\Pzs\Component\Pzs\Site\Helper\DictionaryHelper::class)
+                            ? \Pzs\Component\Pzs\Site\Helper\DictionaryHelper::getTeaserImage($item)
+                            : ['path' => ltrim((string) strtok((string) ($item->main_image ?? ''), '#'), '/'), 'isOriginal' => false];
+                        $img    = $teaser['path'] !== '' ? $root . $teaser['path'] : '';
+                        $isOrig = $teaser['isOriginal'];
                         ?>
                         <div class="swiper-slide"<?php echo $idx < 4 ? ' data-pzs-reveal style="--pzs-stagger: ' . ($idx + 1) . ';"' : ''; ?>>
                             <article class="card h-100 pzs-card">
@@ -147,7 +151,7 @@ $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_Q
                                             <a
                                                 href="<?php echo $e($img); ?>"
                                                 class="pzs-card-action"
-                                                data-fancybox="pzs-home-showcase"
+                                                data-fancybox
                                                 data-caption="<?php echo $e($caption); ?>"
                                                 title="<?php echo $e(Text::_('COM_PZS_SITE_ZOOM_PHOTO')); ?>"
                                                 aria-label="<?php echo $e(Text::_('COM_PZS_SITE_ZOOM_PHOTO')); ?>"
@@ -184,7 +188,7 @@ $e               = static fn ($v): string => htmlspecialchars((string) $v, ENT_Q
                                     </div>
                                 <?php endif; ?>
 
-                                <a href="<?php echo $e($url); ?>" class="pzs-card__media text-decoration-none d-flex align-items-center justify-content-center p-3">
+                                <a href="<?php echo $e($url); ?>" class="pzs-card__media<?php echo $isOrig ? ' pzs-card__media--orig' : ''; ?> text-decoration-none d-flex align-items-center justify-content-center p-3">
                                     <?php if ($img) : ?>
                                         <img src="<?php echo $e($img); ?>" alt="<?php echo $e($item->title); ?>" loading="lazy" decoding="async">
                                     <?php else : ?>

@@ -5,50 +5,53 @@
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Router\Route;
 use Joomla\CMS\Uri\Uri;
+use Pzs\Component\Pzs\Site\Helper\DictionaryHelper;
 
-$root     = rtrim(Uri::root(), '/') . '/';
-$data     = $this->iconography;
-$counts   = $data['counts'] ?? [];
-$landings = $data['landings'] ?? [];
+$root        = rtrim(Uri::root(), '/') . '/';
+$data        = $this->iconography;
+$counts      = $data['counts'] ?? [];
+$landings    = $data['landings'] ?? [];
+$motifLabels = DictionaryHelper::getMotifLabels();
+$tierMap     = DictionaryHelper::getMotifTierMap();
+
+$buildTierMotifs = static function (array $keys) use ($motifLabels): array {
+    $out = [];
+    foreach ($keys as $k) {
+        $out[$k] = $motifLabels[$k] ?? ucfirst(str_replace('_', ' ', $k));
+    }
+
+    return $out;
+};
+
+// Автоматически добавляем в Средний мир любые новые мотивы из БД, ещё не привязанные к ярусу или ритуальным формам
+$knownKeys   = array_merge($tierMap['upper'] ?? [], $tierMap['middle'] ?? [], $tierMap['lower'] ?? [], $tierMap['ritual'] ?? []);
+$extraMiddle = [];
+foreach (array_keys((array) ($counts['motif'] ?? [])) as $dbKey) {
+    $dbKey = (string) $dbKey;
+    if ($dbKey !== '' && !in_array($dbKey, $knownKeys, true)) {
+        $extraMiddle[] = $dbKey;
+    }
+}
+$ritualMotifs = $buildTierMotifs($tierMap['ritual'] ?? []);
 
 $tiers = [
     [
         'eyebrow' => Text::_('COM_PZS_SITE_ICONO_TIER_UPPER_SUB'),
         'title'   => Text::_('COM_PZS_SITE_ICONO_TIER_UPPER'),
         'desc'    => Text::_('COM_PZS_SITE_ICONO_TIER_UPPER_DESC'),
-        'motifs'  => [
-            'bird'    => Text::_('COM_PZS_MOTIF_BIRD'),
-            'birdman' => Text::_('COM_PZS_MOTIF_BIRDMAN'),
-            'elk'     => Text::_('COM_PZS_MOTIF_ELK'),
-            'solar'   => Text::_('COM_PZS_MOTIF_SOLAR'),
-        ],
+        'motifs'  => $buildTierMotifs($tierMap['upper'] ?? []),
     ],
     [
         'eyebrow' => Text::_('COM_PZS_SITE_ICONO_TIER_MIDDLE_SUB'),
         'title'   => Text::_('COM_PZS_SITE_ICONO_TIER_MIDDLE'),
         'desc'    => Text::_('COM_PZS_SITE_ICONO_TIER_MIDDLE_DESC'),
-        'motifs'  => [
-            'goddess'       => Text::_('COM_PZS_MOTIF_GODDESS'),
-            'elkman'        => Text::_('COM_PZS_MOTIF_ELKMAN'),
-            'human'         => Text::_('COM_PZS_MOTIF_HUMAN'),
-            'face'          => Text::_('COM_PZS_MOTIF_FACE'),
-            'family'        => Text::_('COM_PZS_MOTIF_FAMILY'),
-            'bear'          => Text::_('COM_PZS_MOTIF_BEAR'),
-            'horse'         => Text::_('COM_PZS_MOTIF_HORSE'),
-            'rider'         => Text::_('COM_PZS_MOTIF_RIDER'),
-            'wolf'          => Text::_('COM_PZS_MOTIF_WOLF'),
-            'beaver'        => Text::_('COM_PZS_MOTIF_BEAVER'),
-            'animal_circle' => Text::_('COM_PZS_MOTIF_ANIMAL_CIRCLE'),
-        ],
+        'motifs'  => $buildTierMotifs(array_merge($tierMap['middle'] ?? [], $extraMiddle)),
     ],
     [
         'eyebrow' => Text::_('COM_PZS_SITE_ICONO_TIER_LOWER_SUB'),
         'title'   => Text::_('COM_PZS_SITE_ICONO_TIER_LOWER'),
         'desc'    => Text::_('COM_PZS_SITE_ICONO_TIER_LOWER_DESC'),
-        'motifs'  => [
-            'lizard' => Text::_('COM_PZS_MOTIF_LIZARD'),
-            'boat'   => Text::_('COM_PZS_MOTIF_BOAT'),
-        ],
+        'motifs'  => $buildTierMotifs($tierMap['lower'] ?? []),
     ],
 ];
 
@@ -59,17 +62,32 @@ $lizardLabels = [
     'double'     => Text::_('COM_PZS_SITE_LIZARD_DOUBLE'),
     'two_headed' => Text::_('COM_PZS_SITE_LIZARD_TWO_HEADED'),
 ];
+foreach (array_keys((array) ($counts['lizard'] ?? [])) as $k) {
+    if (!isset($lizardLabels[$k])) {
+        $lizardLabels[$k] = ucfirst(str_replace('_', ' ', (string) $k));
+    }
+}
 $borderLabels = [
     'rope'     => Text::_('COM_PZS_SITE_BORDER_ROPE'),
     'smooth'   => Text::_('COM_PZS_SITE_BORDER_SMOOTH'),
     'elk_arch' => Text::_('COM_PZS_SITE_BORDER_ELK_ARCH'),
 ];
+foreach (array_keys((array) ($counts['border'] ?? [])) as $k) {
+    if (!isset($borderLabels[$k])) {
+        $borderLabels[$k] = ucfirst(str_replace('_', ' ', (string) $k));
+    }
+}
 $profileLabels = [
     'front'     => Text::_('COM_PZS_SITE_PROFILE_FRONT'),
     'left'      => Text::_('COM_PZS_SITE_PROFILE_LEFT'),
     'right'     => Text::_('COM_PZS_SITE_PROFILE_RIGHT'),
     'symmetric' => Text::_('COM_PZS_SITE_PROFILE_SYMMETRIC'),
 ];
+foreach (array_keys((array) ($counts['profile'] ?? [])) as $k) {
+    if (!isset($profileLabels[$k])) {
+        $profileLabels[$k] = ucfirst(str_replace('_', ' ', (string) $k));
+    }
+}
 ?>
 <div class="pzs-iconography">
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
@@ -97,12 +115,14 @@ $profileLabels = [
             </div>
             <div class="row g-4 row-cols-1 row-cols-md-2 row-cols-xl-3 row-cols-xxl-5">
                 <?php foreach ($landings as $lp) :
-                    $lpUrl = Route::_('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias);
-                    $img   = !empty($lp->preview_image) ? $root . ltrim((string) strtok((string) $lp->preview_image, '#'), '/') : '';
+                    $lpUrl    = Route::_($lp->target_url ?? ('index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias));
+                    $teaser   = !empty($lp->preview_image) ? DictionaryHelper::resolveTeaserPath((string) $lp->preview_image) : ['path' => '', 'isOriginal' => false];
+                    $img      = $teaser['path'] !== '' ? $root . $teaser['path'] : '';
+                    $isOrig   = $teaser['isOriginal'];
                     ?>
                     <div class="col">
                         <article class="card h-100 pzs-card">
-                            <a href="<?php echo htmlspecialchars($lpUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media text-decoration-none d-flex align-items-center justify-content-center p-3" style="height: 175px;">
+                            <a href="<?php echo htmlspecialchars($lpUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media<?php echo $isOrig ? ' pzs-card__media--orig' : ''; ?> text-decoration-none d-flex align-items-center justify-content-center p-3" style="height: 175px;">
                                 <?php if ($img) : ?>
                                     <img src="<?php echo htmlspecialchars($img, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($lp->title, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" style="max-height: 145px;">
                                 <?php else : ?>
@@ -149,7 +169,7 @@ $profileLabels = [
                         <h3 class="h4 pzs-display mb-2"><?php echo htmlspecialchars($tier['title'], ENT_QUOTES, 'UTF-8'); ?></h3>
                         <p class="small text-body-secondary mb-3"><?php echo htmlspecialchars($tier['desc'], ENT_QUOTES, 'UTF-8'); ?></p>
 
-                        <div class="d-flex flex-column gap-2 mt-auto">
+                        <div class="d-flex flex-column gap-2">
                             <?php foreach ($tier['motifs'] as $mKey => $mLabel) :
                                 $cnt    = (int) ($counts['motif'][$mKey] ?? 0);
                                 $catUrl = Route::_('index.php?option=com_pzs&view=exhibits&motif[]=' . urlencode($mKey));
@@ -181,7 +201,7 @@ $profileLabels = [
             <h2 class="h4 pzs-display mb-0"><?php echo Text::_('COM_PZS_SITE_ICONO_TRAITS_TITLE'); ?></h2>
         </div>
         <div class="row g-4">
-            <div class="col-12 col-lg-4">
+            <div class="col-12 col-md-6 col-xl-3">
                 <div class="pzs-panel p-4 h-100">
                     <h3 class="h5 pzs-display mb-3"><?php echo Text::_('COM_PZS_SITE_LIZARD_DIR'); ?></h3>
                     <div class="d-flex flex-column gap-2">
@@ -204,7 +224,7 @@ $profileLabels = [
                 </div>
             </div>
 
-            <div class="col-12 col-lg-4">
+            <div class="col-12 col-md-6 col-xl-3">
                 <div class="pzs-panel p-4 h-100">
                     <h3 class="h5 pzs-display mb-3"><?php echo Text::_('COM_PZS_SITE_BORDER'); ?></h3>
                     <div class="d-flex flex-column gap-2">
@@ -227,7 +247,7 @@ $profileLabels = [
                 </div>
             </div>
 
-            <div class="col-12 col-lg-4">
+            <div class="col-12 col-md-6 col-xl-3">
                 <div class="pzs-panel p-4 h-100">
                     <h3 class="h5 pzs-display mb-3"><?php echo Text::_('COM_PZS_SITE_COMP_DETAILS'); ?></h3>
                     <div class="d-flex flex-column gap-2">
@@ -239,6 +259,11 @@ $profileLabels = [
                                     <span><?php echo htmlspecialchars($lbl, ENT_QUOTES, 'UTF-8'); ?></span>
                                     <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $cnt; ?></span>
                                 </a>
+                                <?php if ($cnt > 0) : ?>
+                                    <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&profile[]=' . urlencode($k)); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
+                                        <span class="ico-pin" aria-hidden="true"></span>
+                                    </a>
+                                <?php endif; ?>
                             </div>
                         <?php endforeach; ?>
                         <?php
@@ -267,6 +292,29 @@ $profileLabels = [
                                 </a>
                             <?php endif; ?>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-3">
+                <div class="pzs-panel p-4 h-100">
+                    <h3 class="h5 pzs-display mb-3"><?php echo Text::_('COM_PZS_SITE_RITUAL_FORMS'); ?></h3>
+                    <div class="d-flex flex-column gap-2">
+                        <?php foreach ($ritualMotifs as $mKey => $mLabel) :
+                            $cnt = (int) ($counts['motif'][$mKey] ?? 0);
+                            ?>
+                            <div class="pzs-icono-row<?php echo $cnt === 0 ? ' is-empty' : ''; ?>">
+                                <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&motif[]=' . urlencode($mKey)); ?>">
+                                    <span><?php echo htmlspecialchars($mLabel, ENT_QUOTES, 'UTF-8'); ?></span>
+                                    <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $cnt; ?></span>
+                                </a>
+                                <?php if ($cnt > 0) : ?>
+                                    <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&motif[]=' . urlencode($mKey)); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
+                                        <span class="ico-pin" aria-hidden="true"></span>
+                                    </a>
+                                <?php endif; ?>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </div>

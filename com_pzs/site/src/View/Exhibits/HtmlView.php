@@ -88,8 +88,10 @@ class HtmlView extends BaseHtmlView
 
         $nextStart = (int) $this->pagination->limitstart + (int) $this->pagination->limit;
         if ($nextStart < (int) $this->pagination->total) {
-            $activeQuery['start'] = $nextStart;
-            $this->nextPageUrl    = Route::_($baseRoute . '&' . http_build_query($activeQuery), false);
+            $nextQuery          = $activeQuery;
+            $nextQuery['start'] = $nextStart;
+            $nextQuery['limit'] = (int) $this->state->get('list.page_size', 24);
+            $this->nextPageUrl  = Route::_($baseRoute . '&' . http_build_query($nextQuery), false);
         }
 
         // SEO: мета-теги посадочной, крошки, canonical и noindex для произвольных GET-фильтров

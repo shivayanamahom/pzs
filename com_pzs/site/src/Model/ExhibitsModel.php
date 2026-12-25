@@ -72,11 +72,20 @@ class ExhibitsModel extends ListModel
         $this->setState('filter.date_from', trim($input->getString('from', '')));
         $this->setState('filter.date_to', trim($input->getString('to', '')));
 
-        $limit = $input->getInt('limit', (int) $params->get('items_per_page', 24));
-        $this->setState('list.limit', max(6, min(100, $limit)));
-        $start = $input->get('limitstart', null, 'raw') !== null
+        $defaultLimit = max(6, min(100, (int) $params->get('items_per_page', 24)));
+        $this->setState('list.page_size', $defaultLimit);
+        $rawLimitStart = $input->get('limitstart', null, 'raw');
+        $rawStart      = $input->getInt('start', 0);
+        $show          = $input->getInt('show', 0);
+        if ($show > 0 && $rawLimitStart === null && $rawStart === 0) {
+            $limit = max($defaultLimit, min(500, $show));
+        } else {
+            $limit = max(6, min(500, $input->getInt('limit', $defaultLimit)));
+        }
+        $this->setState('list.limit', $limit);
+        $start = $rawLimitStart !== null
             ? $input->getInt('limitstart', 0)
-            : $input->getInt('start', 0);
+            : $rawStart;
         $this->setState('list.start', max(0, $start));
 
         $sort = $input->getCmd('sort', 'featured');
@@ -398,14 +407,23 @@ class ExhibitsModel extends ListModel
 
         $counts = [
             'motif'      => [],
+            'catid'      => [],
             'lizard'     => [],
             'profile'    => [],
             'border'     => [],
             'chest_face' => 0,
             'wings'      => 0,
         ];
+        $catThumbs = [];
 
         foreach ($exRows as $r) {
+            $cid = (int) ($r->catid ?? 0);
+            if ($cid > 0) {
+                $counts['catid'][$cid] = ($counts['catid'][$cid] ?? 0) + 1;
+                if (!isset($catThumbs[$cid]) && !empty($r->main_image)) {
+                    $catThumbs[$cid] = (string) $r->main_image;
+                }
+            }
             $r->motif_list = json_decode((string) ($r->motifs ?? '[]'), true) ?: [];
             foreach (array_unique($r->motif_list) as $m) {
                 $m = (string) $m;
@@ -472,6 +490,55 @@ class ExhibitsModel extends ListModel
 
             $lp->exhibit_count = $matchCount;
             $lp->preview_image = trim((string) $lp->image) !== '' ? (string) $lp->image : $autoThumb;
+            $lp->target_url    = 'index.php?option=com_pzs&view=landing&id=' . (int) $lp->id . ':' . $lp->alias;
+        }
+
+        // 3. Автоматические плашки для остальных наполненных категорий каталога без отдельного лендинга
+        $coveredCatIds = [];
+        foreach ($landings as $lp) {
+            if (!empty($lp->rules['catid']) && \count($lp->rules) === 1 && \count((array) $lp->rules['catid']) === 1) {
+                $coveredCatIds[(int) $lp->rules['catid'][0]] = true;
+            }
+        }
+
+        $allCats = $db->setQuery(
+            $db->createQuery()
+                ->select('id, title, alias, description')
+                ->from($db->quoteName('#__categories'))
+                ->where("extension = 'com_pzs' AND published = 1")
+                ->order('lft ASC')
+        )->loadObjectList() ?: [];
+
+        $isEn       = str_starts_with(strtolower($langTag), 'en');
+        $catEnNames = [
+            'slozhnye-kultovye-blyakhi'    => 'Complex Cult Plaques',
+            'antropomorfnye-izobrazheniya' => 'Anthropomorphic Figures',
+            'zoomorfnaya-plastika'         => 'Zoomorphic Casts',
+            'ptitsevidnye-idoly'           => 'Bird-Shaped Idols',
+            'shumyashchie-podveski'        => 'Jingle & Horse Pendants',
+            'pryazhki-poyasnye-nabory'     => 'Buckles & Belt Sets',
+            'kresala-i-orudiya'            => 'Fire Steels & Tools',
+            'kultovye-lozhki'              => 'Cult Spoons',
+            'ukrasheniya'                  => 'Rings, Bracelets & Ornaments',
+            'maski-i-navershiya'           => 'Masks & Finials',
+        ];
+
+        foreach ($allCats as $cat) {
+            $cid = (int) $cat->id;
+            $cnt = (int) ($counts['catid'][$cid] ?? 0);
+            if ($cnt <= 0 || isset($coveredCatIds[$cid])) {
+                continue;
+            }
+            $tile                = new \stdClass();
+            $tile->id            = 0;
+            $tile->alias         = (string) $cat->alias;
+            $tile->title         = ($isEn && isset($catEnNames[$tile->alias])) ? $catEnNames[$tile->alias] : (string) $cat->title;
+            $tile->eyebrow       = $isEn ? 'TYPOLOGY • CATEGORY' : 'ТИПОЛОГИЯ • КАТЕГОРИЯ';
+            $tile->introtext     = (string) ($cat->description ?? '');
+            $tile->exhibit_count = $cnt;
+            $tile->preview_image = $catThumbs[$cid] ?? '';
+            $tile->target_url    = 'index.php?option=com_pzs&view=exhibits&catid[]=' . $cid;
+            $landings[]          = $tile;
         }
 
         return [

@@ -84,7 +84,53 @@ if (catalogEl && formEl) {
     });
   };
 
-  const fetchCatalog = async (url, scrollToTop = false) => {
+  const RETURN_STORAGE_KEY = 'pzsCatalogReturnState';
+
+  const saveReturnState = (cardHref = '') => {
+    try {
+      window.sessionStorage.setItem(RETURN_STORAGE_KEY, JSON.stringify({
+        url: window.location.pathname + window.location.search,
+        href: cardHref,
+        scrollY: window.scrollY,
+        ts: Date.now(),
+      }));
+    } catch { /* ignore storage errors */ }
+  };
+
+  const clearReturnState = () => {
+    try {
+      window.sessionStorage.removeItem(RETURN_STORAGE_KEY);
+    } catch { /* ignore */ }
+  };
+
+  const restoreReturnState = () => {
+    try {
+      const raw = window.sessionStorage.getItem(RETURN_STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      const current = window.location.pathname + window.location.search;
+      if (!saved || saved.url !== current || Date.now() - Number(saved.ts || 0) > 1800000) {
+        return;
+      }
+      clearReturnState();
+
+      window.requestAnimationFrame(() => {
+        const grid = catalogEl.querySelector('[data-pzs-catalog-grid]');
+        let targetEl = null;
+        if (grid && saved.href) {
+          targetEl = Array.from(grid.querySelectorAll('a[href]')).find((a) => a.getAttribute('href') === saved.href);
+        }
+        if (targetEl) {
+          const card = targetEl.closest('.pzs-card') || targetEl;
+          card.scrollIntoView({ block: 'center', behavior: 'instant' });
+        } else if (Number.isFinite(saved.scrollY) && saved.scrollY > 0) {
+          window.scrollTo({ top: saved.scrollY, behavior: 'instant' });
+        }
+      });
+    } catch { /* ignore */ }
+  };
+
+  const fetchCatalog = async (url, scrollToTop = false, pushHistory = false) => {
     const resultsEl = getResultsEl();
     if (!resultsEl) return;
 
@@ -119,7 +165,11 @@ if (catalogEl && formEl) {
         curMapLink.setAttribute('href', nextMapLink.getAttribute('href') || '');
       }
 
-      window.history.replaceState({}, '', url);
+      if (pushHistory) {
+        window.history.pushState({ pzsUrl: url }, '', url);
+      } else {
+        window.history.replaceState({}, '', url);
+      }
       window.dispatchEvent(new CustomEvent('pzs:catalog-updated'));
       syncMultiSelects();
       updateSciBadge();
@@ -138,6 +188,7 @@ if (catalogEl && formEl) {
 
   const applyFilters = () => {
     window.clearTimeout(debounceTimer);
+    clearReturnState();
     syncMultiSelects();
     updateSciBadge();
     fetchCatalog(buildUrl(), false);
@@ -233,6 +284,15 @@ if (catalogEl && formEl) {
         wrap.innerHTML = nextWrap.innerHTML;
       }
 
+      // Обновляем URL адресной строки реальным параметром show=N для шаринга и возврата "Назад"
+      const curUrl = new URL(window.location.href);
+      curUrl.searchParams.delete('start');
+      curUrl.searchParams.delete('limitstart');
+      curUrl.searchParams.delete('limit');
+      curUrl.searchParams.set('show', String(grid.children.length));
+      const nextBrowserUrl = curUrl.pathname + (curUrl.search ? curUrl.search : '');
+      window.history.replaceState({}, '', nextBrowserUrl);
+
       window.dispatchEvent(new CustomEvent('pzs:catalog-updated'));
     } catch {
       window.location.href = nextUrl;
@@ -240,6 +300,12 @@ if (catalogEl && formEl) {
   };
 
   catalogEl.addEventListener('click', (event) => {
+    const cardLink = event.target.closest('[data-pzs-catalog-grid] a[href]');
+    if (cardLink && !cardLink.hasAttribute('data-fancybox')) {
+      saveReturnState(cardLink.getAttribute('href') || '');
+      return;
+    }
+
     const removeBtn = event.target.closest('[data-pzs-remove-filter]');
     if (removeBtn) {
       event.preventDefault();
@@ -266,11 +332,22 @@ if (catalogEl && formEl) {
       const pageLink = event.target.closest('[data-pzs-catalog-results] .pagination a[href]');
       if (pageLink) {
         event.preventDefault();
-        fetchCatalog(pageLink.getAttribute('href'), true);
+        fetchCatalog(pageLink.getAttribute('href'), true, true);
       }
+    }
+  });
+
+  window.addEventListener('popstate', () => {
+    fetchCatalog(window.location.pathname + window.location.search, false, false);
+  });
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      restoreReturnState();
     }
   });
 
   syncMultiSelects();
   updateSciBadge();
+  restoreReturnState();
 }

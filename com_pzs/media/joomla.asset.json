@@ -30,14 +30,14 @@
       "type": "script",
       "uri": "com_pzs/catalog.js",
       "attributes": {"type": "module"},
-      "version": "1.4.0"
+      "version": "1.5.0"
     },
     {
       "name": "com_pzs.map.js",
       "type": "script",
       "uri": "com_pzs/map.js",
       "attributes": {"type": "module"},
-      "version": "1.4.0"
+      "version": "1.4.1"
     },
     {
       "name": "com_pzs.compare.js",

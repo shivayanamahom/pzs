@@ -221,6 +221,46 @@ $anColsXl    = max(3, min(5, (int) $this->params->get('analogies_cols_xl', 4)));
                 <?php endif; ?>
             </div>
 
+            <?php if (!empty($item->model_3d_url)) :
+                $m3dUrl     = trim((string) $item->model_3d_url);
+                $isGlb      = (bool) preg_match('/\.(glb|gltf)(\?.*)?$/i', $m3dUrl);
+                $embedUrl   = '';
+                if (preg_match('#sketchfab\.com/(?:3d-models/[^/]*-)?([a-f0-9]{32})#i', $m3dUrl, $sfMatch)) {
+                    $embedUrl = 'https://sketchfab.com/models/' . $sfMatch[1] . '/embed?ui_theme=dark&transparent=1';
+                } elseif (str_contains($m3dUrl, '/embed')) {
+                    $embedUrl = $m3dUrl;
+                }
+                ?>
+                <div class="pzs-panel p-3 mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="pzs-eyebrow"><?php echo Text::_('COM_PZS_SITE_MODEL_3D_TITLE'); ?></span>
+                        <a class="pzs-mono small text-warning-emphasis text-decoration-none" href="<?php echo htmlspecialchars($m3dUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">
+                            <?php echo Text::_('COM_PZS_SITE_MODEL_3D_OPEN'); ?> &nearr;
+                        </a>
+                    </div>
+                    <?php if ($embedUrl !== '') : ?>
+                        <div class="ratio ratio-4x3 rounded overflow-hidden border">
+                            <iframe src="<?php echo htmlspecialchars($embedUrl, ENT_QUOTES, 'UTF-8'); ?>" title="<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?> — 3D" allow="autoplay; fullscreen; xr-spatial-tracking" loading="lazy" allowfullscreen></iframe>
+                        </div>
+                    <?php elseif ($isGlb) : ?>
+                        <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+                        <model-viewer
+                            src="<?php echo htmlspecialchars($m3dUrl, ENT_QUOTES, 'UTF-8'); ?>"
+                            alt="<?php echo htmlspecialchars($item->title, ENT_QUOTES, 'UTF-8'); ?>"
+                            camera-controls
+                            auto-rotate
+                            shadow-intensity="0.8"
+                            style="width: 100%; height: 320px; background: rgba(7, 13, 14, 0.72); border-radius: 0.4rem;"
+                        ></model-viewer>
+                    <?php else : ?>
+                        <p class="small text-body-secondary mb-2"><?php echo Text::_('COM_PZS_SITE_MODEL_3D_DESC'); ?></p>
+                        <a class="btn pzs-btn-gold pzs-btn-sm" href="<?php echo htmlspecialchars($m3dUrl, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="noopener">
+                            <?php echo Text::_('COM_PZS_SITE_MODEL_3D_OPEN'); ?> &nearr;
+                        </a>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+
             <?php if ($item->effective_lat !== null && $item->effective_lng !== null) : ?>
                 <div class="pzs-panel p-3 mt-4">
                     <div class="d-flex justify-content-between align-items-center mb-2">
@@ -436,8 +476,10 @@ $anColsXl    = max(3, min(5, (int) $this->params->get('analogies_cols_xl', 4)));
             <h2 class="h4 pzs-display mb-4"><?php echo Text::_('COM_PZS_SITE_ANALOGIES'); ?></h2>
             <div class="row g-4 row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-<?php echo $anColsXl; ?>">
                 <?php foreach ($item->analogies as $an) :
-                    $anUrl = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $an->id . ':' . $an->alias);
-                    $anImg = $an->main_image ? $root . ltrim((string) strtok((string) $an->main_image, '#'), '/') : '';
+                    $anUrl  = Route::_('index.php?option=com_pzs&view=exhibit&id=' . (int) $an->id . ':' . $an->alias);
+                    $teaser = DictionaryHelper::getTeaserImage($an);
+                    $anImg  = $teaser['path'] !== '' ? $root . $teaser['path'] : '';
+                    $isOrig = $teaser['isOriginal'];
                     ?>
                     <div class="col">
                         <article class="card h-100 pzs-card">
@@ -447,7 +489,7 @@ $anColsXl    = max(3, min(5, (int) $this->params->get('analogies_cols_xl', 4)));
                                         <a
                                             href="<?php echo htmlspecialchars($anImg, ENT_QUOTES, 'UTF-8'); ?>"
                                             class="pzs-card-action"
-                                            data-fancybox="pzs-analogies"
+                                            data-fancybox
                                             data-caption="<?php echo htmlspecialchars($an->title, ENT_QUOTES, 'UTF-8'); ?>"
                                             title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>"
                                             aria-label="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_ZOOM_PHOTO'), ENT_QUOTES, 'UTF-8'); ?>"
@@ -483,7 +525,7 @@ $anColsXl    = max(3, min(5, (int) $this->params->get('analogies_cols_xl', 4)));
                                     <?php endif; ?>
                                 </div>
                             <?php endif; ?>
-                            <a href="<?php echo htmlspecialchars($anUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media text-decoration-none d-flex align-items-center justify-content-center p-3" style="height: 170px;">
+                            <a href="<?php echo htmlspecialchars($anUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-card__media<?php echo $isOrig ? ' pzs-card__media--orig' : ''; ?> text-decoration-none d-flex align-items-center justify-content-center p-3" style="height: 170px;">
                                 <?php if ($anImg) : ?>
                                     <img src="<?php echo htmlspecialchars($anImg, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($an->title, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" style="max-height: 145px;">
                                 <?php else : ?>

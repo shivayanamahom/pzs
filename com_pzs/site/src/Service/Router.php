@@ -41,6 +41,7 @@ class Router extends RouterView
 
         $this->registerView(new RouterViewConfiguration('map'));
         $this->registerView(new RouterViewConfiguration('compare'));
+        $this->registerView(new RouterViewConfiguration('museums'));
         $cultures = new RouterViewConfiguration('cultures');
         $this->registerView($cultures);
 
