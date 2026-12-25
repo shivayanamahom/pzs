@@ -20,22 +20,22 @@ foreach ($items as $m) {
 }
 
 $museumCoords = [
-    'pkm'        => [58.0176, 56.2446],
-    'chkm'       => [60.4029, 56.4787],
-    'hermitage'  => [59.9398, 30.3146],
-    'gim'        => [55.7553, 37.6177],
-    'bihm'       => [59.4091, 56.7988],
-    'kpokm'      => [59.0124, 54.6542],
-    'pgniu'      => [58.0076, 56.1873],
-    'sokm'       => [56.8427, 60.6122],
-    'pghg'       => [58.0159, 56.2323],
-    'nmrk'       => [61.6685, 50.8364],
-    'kunstkamera'=> [59.9415, 30.3045],
-    'finna'      => [60.1749, 24.9316],
-    'pggpu'      => [58.0138, 56.2449],
-    'nmrt'       => [55.7975, 49.1088],
-    'kfu'        => [55.7908, 49.1219],
-    'iaet'       => [54.8434, 83.1066],
+    'pkm'         => [58.018793, 56.246654, 'ул. Монастырская, 11'],
+    'chkm'        => [60.401758, 56.480124, 'ул. Юргановская, 69'],
+    'hermitage'   => [59.941594, 30.316512, 'Дворцовая наб., 34'],
+    'gim'         => [55.755323, 37.617882, 'Красная пл., 1'],
+    'bihm'        => [59.409648, 56.791445, 'пр. Ленина, 43'],
+    'kpokm'       => [59.010630, 54.665421, 'ул. 8 Марта, 27'],
+    'pgniu'       => [58.008418, 56.187982, 'ул. Букирева, 15'],
+    'sokm'        => [56.840853, 60.622421, 'пр. Ленина, 69/10'],
+    'pghg'        => [58.019300, 56.252111, 'ул. Советская, 1, корп. 5'],
+    'nmrk'        => [61.669473, 50.838148, 'ул. Коммунистическая, 6'],
+    'kunstkamera' => [59.941528, 30.303677, 'Университетская наб., 3'],
+    'finna'       => [60.174967, 24.931775, 'Mannerheimintie 34'],
+    'pggpu'       => [58.008508, 56.251613, 'ул. Сибирская, 24'],
+    'nmrt'        => [55.795322, 49.110928, 'ул. Кремлёвская, 2'],
+    'kfu'         => [55.790960, 49.119065, 'ул. Кремлёвская, 18'],
+    'iaet'        => [54.833210, 83.103418, 'ул. Золотодолинская, 4'],
 ];
 ?>
 <div class="pzs-museums-page">
@@ -128,6 +128,7 @@ $museumCoords = [
                                     data-lng="<?php echo $e((string) $coords[1]); ?>"
                                     data-title="<?php echo $e($museum->title); ?>"
                                     data-city="<?php echo $e($museum->city ?? ''); ?>"
+                                    data-address="<?php echo $e($coords[2] ?? ''); ?>"
                                     data-short="<?php echo $e($museum->short_name ?? ''); ?>"
                                     data-website="<?php echo $e($website); ?>"
                                     data-host="<?php echo $e($hostLabel); ?>"
@@ -238,7 +239,7 @@ $museumCoords = [
       }
       placemark = new window.ymaps.Placemark(center, {
         balloonContentHeader: current.title,
-        balloonContentBody: current.city || '',
+        balloonContentBody: [current.city, current.address].filter(Boolean).join(', '),
       }, {
         preset: 'islands#darkOrangeDotIcon',
       });
@@ -255,6 +256,7 @@ $museumCoords = [
       lng: parseFloat(btn.dataset.lng || '56.2452'),
       title: btn.dataset.title || '',
       city: btn.dataset.city || '',
+      address: btn.dataset.address || '',
       short: btn.dataset.short || '',
       website: btn.dataset.website || '',
       host: btn.dataset.host || '',
@@ -267,7 +269,7 @@ $museumCoords = [
       shortEl.textContent = current.short;
       shortEl.hidden = !current.short;
     }
-    if (cityEl) cityEl.textContent = current.city;
+    if (cityEl) cityEl.textContent = [current.city, current.address].filter(Boolean).join(', ');
     if (coordsEl) coordsEl.textContent = `${current.lat.toFixed(4)}°, ${current.lng.toFixed(4)}°`;
 
     if (webEl) {
