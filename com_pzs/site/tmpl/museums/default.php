@@ -20,7 +20,7 @@ foreach ($items as $m) {
 }
 
 $museumCoords = [
-    'pkm'        => [58.0155, 56.2452],
+    'pkm'        => [58.0176, 56.2446],
     'chkm'       => [60.4029, 56.4787],
     'hermitage'  => [59.9398, 30.3146],
     'gim'        => [55.7553, 37.6177],
@@ -184,9 +184,7 @@ $museumCoords = [
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo $e(Text::_('JCLOSE')); ?>"></button>
             </div>
             <div class="modal-body p-0">
-                <div class="pzs-map-shell position-relative" style="border: 0; border-radius: 0;">
-                    <div id="pzsMuseumModalCanvas" style="width: 100%; height: 420px;"></div>
-                </div>
+                <div id="pzsMuseumModalCanvas" style="width: 100%; height: 440px;"></div>
             </div>
             <div class="modal-footer border-top justify-content-between">
                 <a class="small text-decoration-none pzs-mono text-warning-emphasis" data-pzs-mm-website href="#" target="_blank" rel="noopener" hidden></a>
@@ -204,6 +202,10 @@ $museumCoords = [
   const modalEl = document.getElementById('pzsMuseumMapModal');
   const canvasEl = document.getElementById('pzsMuseumModalCanvas');
   if (!modalEl || !canvasEl) return;
+
+  if (modalEl.parentElement !== document.body) {
+    document.body.appendChild(modalEl);
+  }
 
   const titleEl = modalEl.querySelector('#pzsMuseumMapTitle');
   const shortEl = modalEl.querySelector('[data-pzs-mm-short]');
