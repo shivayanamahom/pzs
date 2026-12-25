@@ -18,6 +18,25 @@ foreach ($items as $m) {
         $activeMuseums++;
     }
 }
+
+$museumCoords = [
+    'pkm'        => [58.0155, 56.2452],
+    'chkm'       => [60.4029, 56.4787],
+    'hermitage'  => [59.9398, 30.3146],
+    'gim'        => [55.7553, 37.6177],
+    'bihm'       => [59.4091, 56.7988],
+    'kpokm'      => [59.0124, 54.6542],
+    'pgniu'      => [58.0076, 56.1873],
+    'sokm'       => [56.8427, 60.6122],
+    'pghg'       => [58.0159, 56.2323],
+    'nmrk'       => [61.6685, 50.8364],
+    'kunstkamera'=> [59.9415, 30.3045],
+    'finna'      => [60.1749, 24.9316],
+    'pggpu'      => [58.0138, 56.2449],
+    'nmrt'       => [55.7975, 49.1088],
+    'kfu'        => [55.7908, 49.1219],
+    'iaet'       => [54.8434, 83.1066],
+];
 ?>
 <div class="pzs-museums-page">
     <header class="mb-5">
@@ -48,6 +67,7 @@ foreach ($items as $m) {
             $website    = trim((string) ($museum->website ?? ''));
             $hostLabel  = $website !== '' ? preg_replace('#^https?://(www\.)?#i', '', rtrim($website, '/')) : '';
             $samples    = (array) ($museum->sample_exhibits ?? []);
+            $coords     = $museumCoords[(string) ($museum->alias ?? '')] ?? null;
             ?>
             <div class="col-12 col-md-6 col-xl-4">
                 <article class="pzs-panel p-4 h-100 d-flex flex-column<?php echo $cnt > 0 ? ' border-warning-subtle' : ''; ?>">
@@ -97,10 +117,29 @@ foreach ($items as $m) {
                         <?php endif; ?>
 
                         <div class="d-flex align-items-center gap-2">
-                            <?php if ($cnt > 0) : ?>
-                                <a class="btn pzs-btn-ghost pzs-btn-sm" href="<?php echo $e($mapUrl); ?>" title="<?php echo $e(Text::_('COM_PZS_SITE_SHOW_ON_MAP')); ?>">
+                            <?php if ($coords !== null) : ?>
+                                <button
+                                    type="button"
+                                    class="btn pzs-btn-ghost pzs-btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#pzsMuseumMapModal"
+                                    data-pzs-museum-map="1"
+                                    data-lat="<?php echo $e((string) $coords[0]); ?>"
+                                    data-lng="<?php echo $e((string) $coords[1]); ?>"
+                                    data-title="<?php echo $e($museum->title); ?>"
+                                    data-city="<?php echo $e($museum->city ?? ''); ?>"
+                                    data-short="<?php echo $e($museum->short_name ?? ''); ?>"
+                                    data-website="<?php echo $e($website); ?>"
+                                    data-host="<?php echo $e($hostLabel); ?>"
+                                    data-catalog-url="<?php echo $e($cnt > 0 ? $catalogUrl : ''); ?>"
+                                    data-finds-map-url="<?php echo $e($cnt > 0 ? $mapUrl : ''); ?>"
+                                    title="<?php echo $e(Text::_('COM_PZS_SITE_SHOW_ON_MAP')); ?>"
+                                    aria-label="<?php echo $e(Text::_('COM_PZS_SITE_SHOW_ON_MAP') . ': ' . $museum->title); ?>"
+                                >
                                     <span class="ico-pin" aria-hidden="true"></span>
-                                </a>
+                                </button>
+                            <?php endif; ?>
+                            <?php if ($cnt > 0) : ?>
                                 <a class="btn pzs-btn-gold pzs-btn-sm" href="<?php echo $e($catalogUrl); ?>">
                                     <?php echo Text::_('COM_PZS_SITE_MUSEUMS_VIEW_ITEMS'); ?> &rarr;
                                 </a>
@@ -129,3 +168,132 @@ foreach ($items as $m) {
         </div>
     </section>
 </div>
+
+<div class="modal fade pzs-search-modal" id="pzsMuseumMapModal" tabindex="-1" aria-labelledby="pzsMuseumMapTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header border-bottom">
+                <div class="pe-3">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <span class="badge bg-dark border pzs-mono text-warning-emphasis" data-pzs-mm-short hidden></span>
+                        <span class="pzs-mono small text-body-secondary" data-pzs-mm-city></span>
+                        <span class="pzs-mono small text-body-secondary opacity-75" data-pzs-mm-coords></span>
+                    </div>
+                    <h2 class="modal-title h5 pzs-display mb-0" id="pzsMuseumMapTitle"></h2>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php echo $e(Text::_('JCLOSE')); ?>"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="pzs-map-shell position-relative" style="border: 0; border-radius: 0;">
+                    <div id="pzsMuseumModalCanvas" style="width: 100%; height: 420px;"></div>
+                </div>
+            </div>
+            <div class="modal-footer border-top justify-content-between">
+                <a class="small text-decoration-none pzs-mono text-warning-emphasis" data-pzs-mm-website href="#" target="_blank" rel="noopener" hidden></a>
+                <div class="d-flex flex-wrap gap-2 ms-auto">
+                    <a class="btn pzs-btn-ghost pzs-btn-sm" data-pzs-mm-finds href="#" hidden><?php echo Text::_('COM_PZS_SITE_SHOW_ON_MAP'); ?></a>
+                    <a class="btn pzs-btn-gold pzs-btn-sm" data-pzs-mm-catalog href="#" hidden><?php echo Text::_('COM_PZS_SITE_MUSEUMS_VIEW_ITEMS'); ?> &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(() => {
+  const modalEl = document.getElementById('pzsMuseumMapModal');
+  const canvasEl = document.getElementById('pzsMuseumModalCanvas');
+  if (!modalEl || !canvasEl) return;
+
+  const titleEl = modalEl.querySelector('#pzsMuseumMapTitle');
+  const shortEl = modalEl.querySelector('[data-pzs-mm-short]');
+  const cityEl = modalEl.querySelector('[data-pzs-mm-city]');
+  const coordsEl = modalEl.querySelector('[data-pzs-mm-coords]');
+  const webEl = modalEl.querySelector('[data-pzs-mm-website]');
+  const findsEl = modalEl.querySelector('[data-pzs-mm-finds]');
+  const catalogEl = modalEl.querySelector('[data-pzs-mm-catalog]');
+
+  let map = null;
+  let placemark = null;
+  let current = null;
+
+  const renderMap = () => {
+    if (!current || typeof window.ymaps === 'undefined') return;
+    window.ymaps.ready(() => {
+      const center = [current.lat, current.lng];
+      if (!map) {
+        map = new window.ymaps.Map(canvasEl, {
+          center,
+          zoom: 15,
+          controls: ['zoomControl', 'fullscreenControl'],
+        }, { suppressMapOpenBlock: true });
+      } else {
+        map.setCenter(center, 15);
+      }
+
+      if (placemark) {
+        map.geoObjects.remove(placemark);
+      }
+      placemark = new window.ymaps.Placemark(center, {
+        balloonContentHeader: current.title,
+        balloonContentBody: current.city || '',
+      }, {
+        preset: 'islands#darkOrangeDotIcon',
+      });
+      map.geoObjects.add(placemark);
+      map.container.fitToViewport();
+    });
+  };
+
+  modalEl.addEventListener('show.bs.modal', (ev) => {
+    const btn = ev.relatedTarget;
+    if (!btn) return;
+    current = {
+      lat: parseFloat(btn.dataset.lat || '58.0155'),
+      lng: parseFloat(btn.dataset.lng || '56.2452'),
+      title: btn.dataset.title || '',
+      city: btn.dataset.city || '',
+      short: btn.dataset.short || '',
+      website: btn.dataset.website || '',
+      host: btn.dataset.host || '',
+      catalogUrl: btn.dataset.catalogUrl || '',
+      findsUrl: btn.dataset.findsMapUrl || '',
+    };
+
+    if (titleEl) titleEl.textContent = current.title;
+    if (shortEl) {
+      shortEl.textContent = current.short;
+      shortEl.hidden = !current.short;
+    }
+    if (cityEl) cityEl.textContent = current.city;
+    if (coordsEl) coordsEl.textContent = `${current.lat.toFixed(4)}°, ${current.lng.toFixed(4)}°`;
+
+    if (webEl) {
+      webEl.href = current.website || '#';
+      webEl.innerHTML = current.host ? `${current.host} &nearr;` : '';
+      webEl.hidden = !current.website;
+    }
+    if (findsEl) {
+      findsEl.href = current.findsUrl || '#';
+      findsEl.hidden = !current.findsUrl;
+    }
+    if (catalogEl) {
+      catalogEl.href = current.catalogUrl || '#';
+      catalogEl.hidden = !current.catalogUrl;
+    }
+  });
+
+  modalEl.addEventListener('shown.bs.modal', () => {
+    if (typeof window.ymaps === 'undefined') {
+      const t = window.setInterval(() => {
+        if (typeof window.ymaps !== 'undefined') {
+          window.clearInterval(t);
+          renderMap();
+        }
+      }, 100);
+      return;
+    }
+    renderMap();
+  });
+})();
+</script>
