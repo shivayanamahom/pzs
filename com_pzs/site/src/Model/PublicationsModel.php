@@ -4,19 +4,23 @@ namespace Pzs\Component\Pzs\Site\Model;
 
 \defined('_JEXEC') or die;
 
+use Joomla\CMS\Component\ComponentHelper;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\MVC\Model\BaseDatabaseModel;
+use Joomla\CMS\Pagination\Pagination;
 use Pzs\Component\Pzs\Administrator\Helper\TranslationHelper;
 
 class PublicationsModel extends BaseDatabaseModel
 {
     private ?array $allPublications = null;
+    private ?array $filteredItems   = null;
     private ?array $allCultures     = null;
 
     protected function populateState(): void
     {
-        $input = Factory::getApplication()->getInput();
+        $input  = Factory::getApplication()->getInput();
+        $params = ComponentHelper::getParams('com_pzs');
 
         $this->setState('filter.search', trim($input->getString('q', '')));
         $this->setState('filter.authors', $this->readStringArray($input, 'author'));
@@ -25,6 +29,20 @@ class PublicationsModel extends BaseDatabaseModel
         $this->setState('filter.year_from', trim($input->getString('from', '')));
         $this->setState('filter.year_to', trim($input->getString('to', '')));
         $this->setState('filter.has_pdf', $input->getInt('pdf', 0));
+
+        $baseLimit = max(5, min(100, (int) $params->get('publications_per_page', 20)));
+        $start     = max(0, $input->getInt('start', $input->getInt('limitstart', 0)));
+        $show      = $input->getInt('show', 0);
+
+        if ($show > $baseLimit && $start === 0) {
+            $limit = min(500, $show);
+        } else {
+            $limit = $baseLimit;
+        }
+
+        $this->setState('list.base_limit', $baseLimit);
+        $this->setState('list.limit', $limit);
+        $this->setState('list.start', $start);
     }
 
     private function readStringArray($input, string $name): array
@@ -188,8 +206,12 @@ class PublicationsModel extends BaseDatabaseModel
         return true;
     }
 
-    public function getItems(): array
+    public function getFilteredItems(): array
     {
+        if ($this->filteredItems !== null) {
+            return $this->filteredItems;
+        }
+
         $all = $this->loadAllPublications();
         $out = [];
         foreach ($all as $pub) {
@@ -198,7 +220,57 @@ class PublicationsModel extends BaseDatabaseModel
             }
         }
 
-        return $out;
+        return $this->filteredItems = $out;
+    }
+
+    public function getTotal(): int
+    {
+        return \count($this->getFilteredItems());
+    }
+
+    public function getItems(): array
+    {
+        $all   = $this->getFilteredItems();
+        $start = max(0, (int) $this->getState('list.start', 0));
+        $limit = max(1, (int) $this->getState('list.limit', 20));
+
+        return \array_slice($all, $start, $limit);
+    }
+
+    public function getPagination(): Pagination
+    {
+        $total = $this->getTotal();
+        $start = max(0, (int) $this->getState('list.start', 0));
+        $limit = max(1, (int) $this->getState('list.limit', 20));
+
+        $pagination = new Pagination($total, $start, $limit);
+
+        $search = (string) $this->getState('filter.search', '');
+        if ($search !== '') {
+            $pagination->setAdditionalUrlParam('q', $search);
+        }
+        $from = (string) $this->getState('filter.year_from', '');
+        if ($from !== '') {
+            $pagination->setAdditionalUrlParam('from', $from);
+        }
+        $to = (string) $this->getState('filter.year_to', '');
+        if ($to !== '') {
+            $pagination->setAdditionalUrlParam('to', $to);
+        }
+        if ((int) $this->getState('filter.has_pdf', 0) === 1) {
+            $pagination->setAdditionalUrlParam('pdf', '1');
+        }
+        foreach ((array) $this->getState('filter.authors', []) as $i => $a) {
+            $pagination->setAdditionalUrlParam('author[' . $i . ']', $a);
+        }
+        foreach ((array) $this->getState('filter.pub_types', []) as $i => $t) {
+            $pagination->setAdditionalUrlParam('type[' . $i . ']', $t);
+        }
+        foreach ((array) $this->getState('filter.cultures', []) as $i => $c) {
+            $pagination->setAdditionalUrlParam('culture[' . $i . ']', (string) $c);
+        }
+
+        return $pagination;
     }
 
     public function getFilterOptions(): array

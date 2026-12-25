@@ -54,6 +54,11 @@
             <option value="loadmore">COM_PZS_CONFIG_PAGINATION_LOADMORE</option>
             <option value="standard">COM_PZS_CONFIG_PAGINATION_STANDARD</option>
         </field>
+        <field name="publications_pagination_mode" type="list" label="COM_PZS_CONFIG_PUBS_PAGINATION_MODE" default="loadmore">
+            <option value="ajax">COM_PZS_CONFIG_PAGINATION_AJAX</option>
+            <option value="loadmore">COM_PZS_CONFIG_PAGINATION_LOADMORE</option>
+            <option value="standard">COM_PZS_CONFIG_PAGINATION_STANDARD</option>
+        </field>
     </fieldset>
     <fieldset name="map" label="COM_PZS_CONFIG_MAP_LABEL">
         <field name="yandex_api_key" type="text" label="COM_PZS_CONFIG_YANDEX_KEY" description="COM_PZS_CONFIG_YANDEX_KEY_DESC" default="" filter="string" />
@@ -63,6 +68,7 @@
     </fieldset>
     <fieldset name="catalog" label="COM_PZS_CONFIG_CATALOG_LABEL">
         <field name="items_per_page" type="number" label="COM_PZS_CONFIG_ITEMS_PER_PAGE" default="24" min="6" max="100" />
+        <field name="publications_per_page" type="number" label="COM_PZS_CONFIG_PUBS_PER_PAGE" default="20" min="5" max="100" />
         <field name="upload_max_mb" type="number" label="COM_PZS_CONFIG_UPLOAD_MAX_MB" default="15" min="1" max="50" />
         <field name="upload_webp_quality" type="number" label="COM_PZS_CONFIG_WEBP_QUALITY" default="86" min="50" max="100" />
     </fieldset>

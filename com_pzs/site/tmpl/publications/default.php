@@ -10,8 +10,11 @@ $root       = rtrim(Uri::root(), '/') . '/';
 $st         = $this->state;
 $opts       = $this->filterOptions;
 $facets     = $this->facets;
-$showCounts = (int) $this->params->get('filter_show_counts', 1) === 1;
-$cascade    = (int) $this->params->get('filter_cascade', 1) === 1;
+$showCounts     = (int) $this->params->get('filter_show_counts', 1) === 1;
+$cascade        = (int) $this->params->get('filter_cascade', 1) === 1;
+$paginationMode = (string) $this->params->get('publications_pagination_mode', 'loadmore');
+$totalCount     = (int) $this->total;
+$shownCount     = min($totalCount, (int) $this->state->get('list.start', 0) + \count($this->items));
 
 $selSearch   = (string) $st->get('filter.search', '');
 $selAuthors  = (array) $st->get('filter.authors', []);
@@ -94,7 +97,7 @@ $renderMultiSelect = static function (string $facetKey, string $name, string $pl
     return $html;
 };
 ?>
-<div class="pzs-publications" data-pzs-ajax-filter>
+<div class="pzs-publications" data-pzs-ajax-filter data-pzs-pagination-mode="<?php echo htmlspecialchars($paginationMode, ENT_QUOTES, 'UTF-8'); ?>">
     <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
         <div style="max-width: 54rem;">
             <p class="pzs-eyebrow mb-2"><?php echo Text::_('COM_PZS_SITE_PUBS_EYEBROW'); ?></p>
@@ -153,7 +156,7 @@ $renderMultiSelect = static function (string $facetKey, string $name, string $pl
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <span class="pzs-mono small text-body-secondary">
                     <?php echo Text::_('COM_PZS_SITE_FOUND_COUNT'); ?>:
-                    <strong class="text-light"><?php echo \count($this->items); ?></strong>
+                    <strong class="text-light"><?php echo $totalCount; ?></strong>
                 </span>
                 <?php foreach ($activeChips as $chip) : ?>
                     <button type="button" class="pzs-active-chip" data-pzs-remove-filter data-filter-name="<?php echo htmlspecialchars($chip['name'], ENT_QUOTES, 'UTF-8'); ?>" data-filter-value="<?php echo htmlspecialchars($chip['value'], ENT_QUOTES, 'UTF-8'); ?>">
@@ -177,7 +180,7 @@ $renderMultiSelect = static function (string $facetKey, string $name, string $pl
                 <?php echo Text::_('COM_PZS_SITE_NO_RESULTS'); ?>
             </div>
         <?php else : ?>
-            <div class="d-flex flex-column gap-3">
+            <div class="d-flex flex-column gap-3" data-pzs-catalog-grid>
                 <?php foreach ($this->items as $pub) :
                     $pubUrl  = Route::_('index.php?option=com_pzs&view=publication&id=' . (int) $pub->id . ':' . $pub->alias);
                     $cover   = !empty($pub->cover_image) ? $root . ltrim((string) strtok((string) $pub->cover_image, '#'), '/') : '';
@@ -253,6 +256,23 @@ $renderMultiSelect = static function (string $facetKey, string $name, string $pl
                         </div>
                     </article>
                 <?php endforeach; ?>
+            </div>
+
+            <div class="mt-4 d-flex flex-column align-items-center gap-2" data-pzs-pagination-wrap>
+                <?php if ($paginationMode === 'loadmore') : ?>
+                    <?php if ($this->nextPageUrl !== '') : ?>
+                        <button type="button" class="btn pzs-btn-gold pzs-btn-sm" data-pzs-load-more data-next-url="<?php echo htmlspecialchars($this->nextPageUrl, ENT_QUOTES, 'UTF-8'); ?>">
+                            <?php echo Text::_('COM_PZS_SITE_LOAD_MORE'); ?>
+                        </button>
+                    <?php endif; ?>
+                    <?php if ($totalCount > 0) : ?>
+                        <div class="small pzs-mono text-body-secondary">
+                            <?php echo Text::sprintf('COM_PZS_SITE_SHOWN_OF', $shownCount, $totalCount); ?>
+                        </div>
+                    <?php endif; ?>
+                <?php else : ?>
+                    <?php echo $this->pagination->getPagesLinks(); ?>
+                <?php endif; ?>
             </div>
         <?php endif; ?>
     </div>
