@@ -51,6 +51,18 @@ $selChest    = (int) $st->get('filter.has_chest_face', 0);
 $selWings    = (int) $st->get('filter.has_wings', 0);
 $selFrom     = (string) $st->get('filter.date_from', '');
 $selTo       = (string) $st->get('filter.date_to', '');
+$selSort     = (string) $st->get('list.sort', 'newest');
+
+$sortOptions = [
+    'newest'      => Text::_('COM_PZS_SITE_SORT_NEWEST'),
+    'oldest'      => Text::_('COM_PZS_SITE_SORT_OLDEST'),
+    'featured'    => Text::_('COM_PZS_SITE_SORT_FEATURED'),
+    'chrono_asc'  => Text::_('COM_PZS_SITE_SORT_CHRONO_ASC'),
+    'chrono_desc' => Text::_('COM_PZS_SITE_SORT_CHRONO_DESC'),
+    'code_asc'    => Text::_('COM_PZS_SITE_SORT_CODE_ASC'),
+    'code_desc'   => Text::_('COM_PZS_SITE_SORT_CODE_DESC'),
+    'title'       => Text::_('COM_PZS_SITE_SORT_TITLE'),
+];
 
 // Собираем карту подписей для чипсов активных фильтров
 $cultureMap = [];
@@ -271,7 +283,7 @@ foreach ($opts['basins'] as $b) {
         </nav>
     <?php endif; ?>
 
-    <form method="get" action="<?php echo htmlspecialchars($formActionUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-panel pzs-filter-panel p-3 p-lg-4 mb-4" data-pzs-catalog-form data-pzs-cascade="<?php echo $cascade ? '1' : '0'; ?>" data-pzs-show-counts="<?php echo $showCounts ? '1' : '0'; ?>">
+    <form id="pzsCatalogForm" method="get" action="<?php echo htmlspecialchars($formActionUrl, ENT_QUOTES, 'UTF-8'); ?>" class="pzs-panel pzs-filter-panel p-3 p-lg-4 mb-4" data-pzs-catalog-form data-pzs-cascade="<?php echo $cascade ? '1' : '0'; ?>" data-pzs-show-counts="<?php echo $showCounts ? '1' : '0'; ?>">
         <div class="row g-3 align-items-end">
             <div class="col-12 col-md-6 col-xl-3">
                 <label class="form-label small text-body-secondary"><?php echo Text::_('COM_PZS_SITE_SEARCH_LABEL'); ?></label>
@@ -393,6 +405,16 @@ foreach ($opts['basins'] as $b) {
                         <?php echo Text::_('COM_PZS_SITE_RESET_ALL'); ?>
                     </button>
                 <?php endif; ?>
+            </div>
+            <div class="d-flex align-items-center gap-2 ms-auto">
+                <label for="pzsSortSelect" class="pzs-mono small text-body-secondary text-nowrap mb-0"><?php echo Text::_('COM_PZS_SITE_SORT_LABEL'); ?>:</label>
+                <select id="pzsSortSelect" name="sort" form="pzsCatalogForm" class="form-select form-select-sm pzs-filter-input w-auto" onchange="this.form && (this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit())">
+                    <?php foreach ($sortOptions as $sKey => $sLabel) : ?>
+                        <option value="<?php echo htmlspecialchars($sKey, ENT_QUOTES, 'UTF-8'); ?>"<?php echo $selSort === $sKey ? ' selected' : ''; ?>>
+                            <?php echo htmlspecialchars($sLabel, ENT_QUOTES, 'UTF-8'); ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
         </div>
 

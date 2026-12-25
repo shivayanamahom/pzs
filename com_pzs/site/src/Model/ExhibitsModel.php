@@ -88,7 +88,8 @@ class ExhibitsModel extends ListModel
             : $rawStart;
         $this->setState('list.start', max(0, $start));
 
-        $sort = $input->getCmd('sort', 'featured');
+        $defaultSort = (string) $params->get('catalog_default_sort', 'newest');
+        $sort        = $input->getCmd('sort', $defaultSort) ?: $defaultSort;
         $this->setState('list.sort', $sort);
     }
 
@@ -126,12 +127,17 @@ class ExhibitsModel extends ListModel
 
         $this->applySharedFilters($query);
 
-        $sort = (string) $this->getState('list.sort', 'featured');
+        $sort = (string) $this->getState('list.sort', 'newest');
         $orderSql = match ($sort) {
-            'chrono_asc'  => 'a.date_from ASC, a.id ASC',
-            'chrono_desc' => 'a.date_from DESC, a.id DESC',
-            'title'       => 'a.title ASC',
-            default       => 'a.featured DESC, a.ordering ASC, a.id DESC',
+            'newest'      => 'a.id DESC',
+            'oldest'      => 'a.id ASC',
+            'featured'    => 'a.featured DESC, a.ordering ASC, a.id DESC',
+            'chrono_asc'  => 'COALESCE(a.date_from, 9999) ASC, a.id ASC',
+            'chrono_desc' => 'COALESCE(a.date_to, a.date_from, -9999) DESC, a.id DESC',
+            'code_asc'    => 'a.catalog_code ASC, a.id ASC',
+            'code_desc'   => 'a.catalog_code DESC, a.id DESC',
+            'title'       => 'a.title ASC, a.id ASC',
+            default       => 'a.id DESC',
         };
         $query->order($orderSql);
 

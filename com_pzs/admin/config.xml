@@ -68,6 +68,16 @@
     </fieldset>
     <fieldset name="catalog" label="COM_PZS_CONFIG_CATALOG_LABEL">
         <field name="items_per_page" type="number" label="COM_PZS_CONFIG_ITEMS_PER_PAGE" default="24" min="6" max="100" />
+        <field name="catalog_default_sort" type="list" label="COM_PZS_CONFIG_DEFAULT_SORT" default="newest">
+            <option value="newest">COM_PZS_CONFIG_SORT_NEWEST</option>
+            <option value="oldest">COM_PZS_CONFIG_SORT_OLDEST</option>
+            <option value="featured">COM_PZS_CONFIG_SORT_FEATURED</option>
+            <option value="chrono_asc">COM_PZS_CONFIG_SORT_CHRONO_ASC</option>
+            <option value="chrono_desc">COM_PZS_CONFIG_SORT_CHRONO_DESC</option>
+            <option value="code_asc">COM_PZS_CONFIG_SORT_CODE_ASC</option>
+            <option value="code_desc">COM_PZS_CONFIG_SORT_CODE_DESC</option>
+            <option value="title">COM_PZS_CONFIG_SORT_TITLE</option>
+        </field>
         <field name="publications_per_page" type="number" label="COM_PZS_CONFIG_PUBS_PER_PAGE" default="20" min="5" max="100" />
         <field name="upload_max_mb" type="number" label="COM_PZS_CONFIG_UPLOAD_MAX_MB" default="15" min="1" max="50" />
         <field name="upload_webp_quality" type="number" label="COM_PZS_CONFIG_WEBP_QUALITY" default="86" min="50" max="100" />
