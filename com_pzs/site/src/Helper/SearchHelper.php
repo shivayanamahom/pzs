@@ -41,7 +41,7 @@ final class SearchHelper
             ->bind(':lang', $langTag);
 
         if (mb_strlen($q) >= 2) {
-            $like = '%' . $q . '%';
+            $like = '%' . $db->escape($q, true) . '%';
             if ($langTag === 'en-GB') {
                 $eq->leftJoin(
                     $db->quoteName('#__pzs_translations', 'tr')
@@ -81,7 +81,7 @@ final class SearchHelper
         }
 
         if (mb_strlen($q) >= 2) {
-            $like = '%' . $q . '%';
+            $like = '%' . $db->escape($q, true) . '%';
 
             // 2. Articles (Blog & Info)
             $aq = $db->createQuery()
