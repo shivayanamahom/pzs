@@ -114,6 +114,8 @@ final class DictionaryHelper
             'elk'           => Text::_('COM_PZS_MOTIF_ELK'),
             'bear'          => Text::_('COM_PZS_MOTIF_BEAR'),
             'lizard'        => Text::_('COM_PZS_MOTIF_LIZARD'),
+            'snake'         => Text::_('COM_PZS_MOTIF_SNAKE'),
+            'insect'        => Text::_('COM_PZS_MOTIF_INSECT'),
             'bird'          => Text::_('COM_PZS_MOTIF_BIRD'),
             'duck'          => Text::_('COM_PZS_MOTIF_DUCK'),
             'horse'         => Text::_('COM_PZS_MOTIF_HORSE'),
@@ -160,7 +162,9 @@ final class DictionaryHelper
             'openwork_casting' => Text::_('COM_PZS_CAST_OPENWORK'),
             'hollow_casting'   => Text::_('COM_PZS_CAST_HOLLOW'),
             'wax_model'        => Text::_('COM_PZS_CAST_WAX'),
+            'lost_wax'         => Text::_('COM_PZS_CAST_WAX'),
             'relief_casting'   => Text::_('COM_PZS_CAST_RELIEF'),
+            'flat_casting'     => Text::_('COM_PZS_CAST_RELIEF'),
             'bimetallic'       => Text::_('COM_PZS_CAST_BIMETALLIC'),
         ];
     }
@@ -194,7 +198,7 @@ final class DictionaryHelper
                 'goddess', 'elkman', 'human', 'face', 'family',
                 'bear', 'rider', 'wolf', 'ram', 'animal_circle',
             ],
-            'lower'  => ['lizard', 'duck', 'beaver', 'boat'],
+            'lower'  => ['lizard', 'snake', 'insect', 'duck', 'beaver', 'boat'],
             'ritual' => ['noise_pendant', 'bracelet', 'comb', 'dagger'],
         ];
     }
