@@ -14,10 +14,20 @@ $landings    = $data['landings'] ?? [];
 $motifLabels = DictionaryHelper::getMotifLabels();
 $tierMap     = DictionaryHelper::getMotifTierMap();
 
-$buildTierMotifs = static function (array $keys) use ($motifLabels): array {
-    $out = [];
+$buildTierMotifs = static function (array $keys) use ($motifLabels, $counts): array {
+    $scored = [];
     foreach ($keys as $k) {
-        $out[$k] = $motifLabels[$k] ?? ucfirst(str_replace('_', ' ', $k));
+        $cnt = (int) ($counts['motif'][$k] ?? 0);
+        if ($cnt <= 0) {
+            continue;
+        }
+        $scored[$k] = $cnt;
+    }
+    arsort($scored);
+
+    $out = [];
+    foreach (array_keys($scored) as $k) {
+        $out[$k] = $motifLabels[$k] ?? ucfirst(str_replace('_', ' ', (string) $k));
     }
 
     return $out;
@@ -207,8 +217,11 @@ foreach (array_keys((array) ($counts['profile'] ?? [])) as $k) {
                     <div class="d-flex flex-column gap-2">
                         <?php foreach ($lizardLabels as $k => $lbl) :
                             $cnt = (int) ($counts['lizard'][$k] ?? 0);
+                            if ($cnt <= 0) {
+                                continue;
+                            }
                             ?>
-                            <div class="pzs-icono-row<?php echo $cnt === 0 ? ' is-empty' : ''; ?>">
+                            <div class="pzs-icono-row">
                                 <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&lizard[]=' . urlencode($k)); ?>">
                                     <span><?php echo htmlspecialchars($lbl, ENT_QUOTES, 'UTF-8'); ?></span>
                                     <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $cnt; ?></span>
@@ -230,8 +243,11 @@ foreach (array_keys((array) ($counts['profile'] ?? [])) as $k) {
                     <div class="d-flex flex-column gap-2">
                         <?php foreach ($borderLabels as $k => $lbl) :
                             $cnt = (int) ($counts['border'][$k] ?? 0);
+                            if ($cnt <= 0) {
+                                continue;
+                            }
                             ?>
-                            <div class="pzs-icono-row<?php echo $cnt === 0 ? ' is-empty' : ''; ?>">
+                            <div class="pzs-icono-row">
                                 <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&border[]=' . urlencode($k)); ?>">
                                     <span><?php echo htmlspecialchars($lbl, ENT_QUOTES, 'UTF-8'); ?></span>
                                     <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $cnt; ?></span>
@@ -253,8 +269,11 @@ foreach (array_keys((array) ($counts['profile'] ?? [])) as $k) {
                     <div class="d-flex flex-column gap-2">
                         <?php foreach ($profileLabels as $k => $lbl) :
                             $cnt = (int) ($counts['profile'][$k] ?? 0);
+                            if ($cnt <= 0) {
+                                continue;
+                            }
                             ?>
-                            <div class="pzs-icono-row<?php echo $cnt === 0 ? ' is-empty' : ''; ?>">
+                            <div class="pzs-icono-row">
                                 <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&profile[]=' . urlencode($k)); ?>">
                                     <span><?php echo htmlspecialchars($lbl, ENT_QUOTES, 'UTF-8'); ?></span>
                                     <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $cnt; ?></span>
@@ -270,28 +289,28 @@ foreach (array_keys((array) ($counts['profile'] ?? [])) as $k) {
                         $chestCnt = (int) ($counts['chest_face'] ?? 0);
                         $wingsCnt = (int) ($counts['wings'] ?? 0);
                         ?>
-                        <div class="pzs-icono-row<?php echo $chestCnt === 0 ? ' is-empty' : ''; ?>">
+                        <?php if ($chestCnt > 0) : ?>
+                        <div class="pzs-icono-row">
                             <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&chest_face=1'); ?>">
                                 <span><?php echo Text::_('COM_PZS_SITE_CHEST_FACE'); ?></span>
                                 <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $chestCnt; ?></span>
                             </a>
-                            <?php if ($chestCnt > 0) : ?>
-                                <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&chest_face=1'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
-                                    <span class="ico-pin" aria-hidden="true"></span>
-                                </a>
-                            <?php endif; ?>
+                            <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&chest_face=1'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
+                                <span class="ico-pin" aria-hidden="true"></span>
+                            </a>
                         </div>
-                        <div class="pzs-icono-row<?php echo $wingsCnt === 0 ? ' is-empty' : ''; ?>">
+                        <?php endif; ?>
+                        <?php if ($wingsCnt > 0) : ?>
+                        <div class="pzs-icono-row">
                             <a class="pzs-icono-row__main" href="<?php echo Route::_('index.php?option=com_pzs&view=exhibits&wings=1'); ?>">
                                 <span><?php echo Text::_('COM_PZS_SITE_WINGS'); ?></span>
                                 <span class="pzs-mono small pzs-icono-row__cnt"><?php echo $wingsCnt; ?></span>
                             </a>
-                            <?php if ($wingsCnt > 0) : ?>
-                                <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&wings=1'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
-                                    <span class="ico-pin" aria-hidden="true"></span>
-                                </a>
-                            <?php endif; ?>
+                            <a class="pzs-icono-row__map" href="<?php echo Route::_('index.php?option=com_pzs&view=map&wings=1'); ?>" title="<?php echo htmlspecialchars(Text::_('COM_PZS_SITE_SHOW_ON_MAP'), ENT_QUOTES, 'UTF-8'); ?>">
+                                <span class="ico-pin" aria-hidden="true"></span>
+                            </a>
                         </div>
+                        <?php endif; ?>
                     </div>
                 </div>
             </div>

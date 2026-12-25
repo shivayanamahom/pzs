@@ -205,15 +205,21 @@ $tiers = [
                         <p class="small text-body-secondary mb-3"><?php echo $e($tier['desc']); ?></p>
 
                         <div class="d-flex flex-wrap gap-2">
-                            <?php foreach ($tier['motifs'] as $mk) :
-                                $cnt  = (int) ($motifCounts[$mk] ?? 0);
-                                $mUrl = Route::_('index.php?option=com_pzs&view=exhibits&motif[]=' . urlencode($mk));
+                            <?php
+                            $tierMotifs = [];
+                            foreach ($tier['motifs'] as $mk) {
+                                $c = (int) ($motifCounts[$mk] ?? 0);
+                                if ($c > 0) {
+                                    $tierMotifs[$mk] = $c;
+                                }
+                            }
+                            arsort($tierMotifs);
+                            foreach ($tierMotifs as $mk => $cnt) :
+                                $mUrl = Route::_('index.php?option=com_pzs&view=exhibits&motif[]=' . urlencode((string) $mk));
                                 ?>
                                 <a class="pzs-cosmo-motif" href="<?php echo $e($mUrl); ?>">
-                                    <span><?php echo $e($motifLabels[$mk] ?? $mk); ?></span>
-                                    <?php if ($cnt > 0) : ?>
-                                        <span class="pzs-mono small opacity-75"><?php echo $cnt; ?></span>
-                                    <?php endif; ?>
+                                    <span><?php echo $e($motifLabels[$mk] ?? ucfirst(str_replace('_', ' ', (string) $mk))); ?></span>
+                                    <span class="pzs-mono small opacity-75"><?php echo $cnt; ?></span>
                                 </a>
                             <?php endforeach; ?>
                         </div>
