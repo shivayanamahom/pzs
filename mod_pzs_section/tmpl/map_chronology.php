@@ -200,10 +200,21 @@ $firstPoint = $mapPoints[0] ?? null;
       controls: ['zoomControl', 'typeSelector', 'fullscreenControl'],
     }, { suppressMapOpenBlock: true });
 
-    map.behaviors.disable('scrollZoom');
+    host.classList.add('pzs-hide-pin-labels');
+    map.behaviors.enable('scrollZoom');
 
     const escHtml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const col = new window.ymaps.GeoObjectCollection();
+    const clusterLayout = window.ymaps.templateLayoutFactory.createClass(
+      '<div class="pzs-ym-cluster"><span>{{ properties.geoObjects.length }}</span></div>'
+    );
+    const clusterer = new window.ymaps.Clusterer({
+      clusterIconLayout: clusterLayout,
+      clusterIconShape: { type: 'Circle', coordinates: [0, 0], radius: 22 },
+      gridSize: 48,
+      zoomMargin: 48,
+      groupByCoordinates: false,
+      clusterDisableClickZoom: false,
+    });
     const placemarks = [];
 
     const selectPoint = (p) => {
@@ -246,7 +257,7 @@ $firstPoint = $mapPoints[0] ?? null;
         map.panTo([p.lat, p.lng], { duration: 400 });
       });
 
-      col.add(pm);
+      clusterer.add(pm);
       placemarks.push({ p, pm });
     });
 
@@ -258,9 +269,9 @@ $firstPoint = $mapPoints[0] ?? null;
       if (found) selectPoint(found);
     });
 
-    map.geoObjects.add(col);
+    map.geoObjects.add(clusterer);
     if (pts.length > 1) {
-      const bounds = col.getBounds();
+      const bounds = clusterer.getBounds();
       if (bounds) {
         map.setBounds(bounds, { checkZoomRange: true, zoomMargin: 56 });
       }
